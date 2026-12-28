@@ -54,9 +54,9 @@ details.sec-card[open] > .gy-list{animation:secOpen .22s ease}
 .mh-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
 .mh-tag{font-size:10.5px;color:var(--muted);border:1px dashed var(--toolB);border-radius:7px;padding:1px 5px;font-weight:600}
 .mh-links{display:flex;flex-wrap:wrap;gap:5px;padding:6px 8px 9px;margin-top:auto}
-.mh-btn{flex:1 1 calc(50% - 5px);display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:5px 6px;border-radius:10px;font-size:11.5px;font-weight:800;text-decoration:none;text-align:center;line-height:1.2;border:1px solid var(--accent);background:var(--accent);color:#fff}
+.mh-btn{flex:1 1 100%; white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:5px 6px;border-radius:10px;font-size:11.5px;font-weight:800;text-decoration:none;text-align:center;line-height:1.2;border:1px solid var(--accent);background:var(--accent);color:#fff}
 .mh-btn.mh-mdx{background:var(--card);color:var(--accent);border-color:var(--toolB)}
-.mh-btn.mh-alt{flex-basis:100%;background:var(--tealBg);color:var(--teal);border-color:var(--teal)}
+.mh-btn.mh-alt{background:var(--tealBg);color:var(--teal);border-color:var(--teal)}
 .mh-shelf{scroll-margin-top:12px}
 .mh-pager[hidden]{display:none}
 .gy-chip{text-decoration:none}
