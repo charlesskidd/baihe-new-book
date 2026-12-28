@@ -1,0 +1,17 @@
+/* Pratinjau pustaka baru — tambahan kecil di atas gaya asli Baihe Book (palet & font tidak diubah) */
+.pv-sec{margin:26px 0 10px;padding:14px 14px 12px;border:1px solid var(--secB);border-left:5px solid var(--acc);border-radius:18px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 9%,var(--card)),var(--card));box-shadow:0 2px 10px var(--shadow)}
+.pv-sec .gy-kicker{display:block}
+.pv-h{margin:3px 0 4px;font-size:19px;line-height:1.28;font-weight:900;color:var(--title)}
+.pv-d{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.pv-shelfhead{display:flex;align-items:flex-start;gap:10px;margin:14px 0 8px}
+.pv-shelfhead .pv-h{flex:1;min-width:0;font-size:17px}
+.pv-shelfhead .gy-badge{margin-top:2px}
+.pv-sub{margin:-2px 2px 10px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.bk-o .bk-py{color:rgba(255,246,230,.72)}
+.bk-plat{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+.bk-foot{padding-right:0}
+.md-plat-cp{background:#fdf1df;color:#8a5210}
+.md-plat-fq{background:#fbeaf1;color:#9c3a62}
+.pv-bottompager{margin-top:18px}
+.pv-stack .gy-frow{flex-direction:column;gap:4px}
+.pv-stack .gy-flabel{width:auto;padding-top:0}

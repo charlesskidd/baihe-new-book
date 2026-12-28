@@ -1,0 +1,23 @@
+{
+  "name": "Daftar Pustaka · Baihe Book",
+  "short_name": "Baihe Book",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#b0446f",
+  "background_color": "#fdf7f9",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

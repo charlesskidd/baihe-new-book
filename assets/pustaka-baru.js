@@ -1,0 +1,234 @@
+/* Pratinjau pustaka baru — memakai markup & kelas sampul asli Baihe Book (sampul.js). */
+(function () {
+  "use strict";
+  var P = window.PREVIEW || {};
+  var PALETTE = [
+    ["#b85d72", "#9d4a5f"], ["#c06c52", "#a55a42"], ["#6e4b7a", "#5a3c65"], ["#4c6b8a", "#3d5873"], ["#4a7c6f", "#3b665b"],
+    ["#b8843b", "#9a6d2e"], ["#8c3b4a", "#73303d"], ["#525e8c", "#434d75"], ["#657a4c", "#52653d"], ["#8e5c78", "#764b63"]
+  ];
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fmt(n) { return Number(n || 0).toLocaleString("id-ID"); }
+  function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function colorOf(b) { return PALETTE[hash(b.id) % PALETTE.length]; }
+  function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function origLine(b) { return esc(b.o) + (b.py ? ' · <span class="bk-py">' + esc(b.py) + "</span>" : ""); }
+  function sizeLabel(b) {
+    if (P.kind === "sumber") return b.c + " bab · " + Math.round(b.w / 1000) + "k kata";
+    if (b.jj) return b.ch || "";
+    return b.p ? fmt(b.p) + " hal." : "";
+  }
+  var BOOKS = P.books || [];
+  BOOKS.forEach(function (b, i) { b._n = i + 1; b._blob = norm([b.t, b.o, b.py, b.a, b.g, (b.tg || []).join(" "), b.sy, b.plat || ""].join(" ")); });
+  var JJ = P.jj || [];
+  JJ.forEach(function (b, i) { b._n = i + 1; });
+  var S = { q: "", chip: "ALL", page: 1 };
+  var VIEW = [];
+  var app = document.getElementById("app");
+
+  function coverHtml(b, key) {
+    var c = colorOf(b), size = sizeLabel(b), marks = "";
+    if (b.jj) marks += '<span class="bk-mk bk-jj">JJWXC</span>';
+    if (b.plat) marks += '<span class="bk-mk bk-plat">' + esc(b.plat) + "</span>";
+    if (b.f) marks += '<span class="bk-mk" title="Favorit Baihe Link · Sudah Dibaca">★</span>';
+    return '<div class="bk-cell" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' +
+      '<button type="button" class="bk" data-k="' + key + '" aria-label="' + esc(b.t) + (size ? " · " + esc(size) : "") + ' — ketuk untuk baca sinopsis">' +
+      '<span class="bk-top"><span class="bk-mks">' + marks + '</span><span class="bk-no">No. ' + b._n + "</span></span>" +
+      '<span class="bk-mid"><span class="bk-t">' + esc(b.t) + '</span><span class="bk-o">' + origLine(b) + "</span></span>" +
+      '<span class="bk-bot"><span class="bk-a">' + esc(b.a) + '</span><span class="bk-rule"></span>' +
+      '<span class="bk-foot"><span class="bk-pg">' + (size ? esc(size) : "Sinopsis ›") + "</span></span></span>" +
+      "</button>" +
+      "</div>";
+  }
+
+  function chipsHtml() {
+    var h = '<div class="gy-filters' + (P.kind === 'minguo' ? ' pv-stack' : '') + '"><div class="gy-frow"><span class="gy-flabel">' + (P.kind === "minguo" ? "Rak" : "Sumber") + '</span><div class="gy-chips" id="chips">';
+    if (P.kind === "minguo") {
+      h += '<button type="button" class="gy-chip' + (S.chip === "ALL" ? " on" : "") + '" data-c="ALL">Semua · ' + BOOKS.length + "</button>";
+      P.shelves.forEach(function (s) {
+        var n = BOOKS.filter(function (b) { return b.shelf === s.id; }).length;
+        h += '<button type="button" class="gy-chip' + (S.chip === s.id ? " on" : "") + '" data-c="' + s.id + '">' + esc(s.short) + " · " + n + "</button>";
+      });
+    } else {
+      var cp = BOOKS.filter(function (b) { return b.plat === "Changpei"; }).length, fq = BOOKS.filter(function (b) { return b.plat === "Fanqie"; }).length;
+      h += '<button type="button" class="gy-chip' + (S.chip === "ALL" ? " on" : "") + '" data-c="ALL">Semua (' + BOOKS.length + ")</button>";
+      h += '<button type="button" class="gy-chip' + (S.chip === "Changpei" ? " on" : "") + '" data-c="Changpei">Changpei (' + cp + ")</button>";
+      h += '<button type="button" class="gy-chip' + (S.chip === "Fanqie" ? " on" : "") + '" data-c="Fanqie">Fanqie (' + fq + ")</button>";
+    }
+    h += "</div></div></div>";
+    return h;
+  }
+
+  function shelfInfo() {
+    if (P.kind !== "minguo" || S.chip === "ALL") return "";
+    var s = P.shelves.filter(function (x) { return x.id === S.chip; })[0];
+    if (!s) return "";
+    var n = BOOKS.filter(function (b) { return b.shelf === s.id; }).length;
+    return '<div class="pv-shelfhead"><h2 class="pv-h">' + esc(s.name) + '</h2><span class="gy-badge">' + n + '</span></div><p class="pv-sub">' + esc(s.desc) + "</p>";
+  }
+
+  function renderShell() {
+    var h = '<div class="gy-search"><div class="gy-searchbox"><span class="gy-ico">⌕</span>' +
+      '<input class="gy-input" id="q" type="search" placeholder="Cari judul, penulis, tag, atau isi sinopsis…" autocomplete="off">' +
+      '<button type="button" class="gy-clear" id="qx">Hapus</button></div></div>';
+    h += chipsHtml();
+    h += '<div id="shinfo"></div>';
+    h += '<p class="gy-count" id="cnt"></p><div class="bk-grid" id="grid"></div>';
+    app.innerHTML = h;
+    document.getElementById("q").addEventListener("input", function (e) { S.q = e.target.value; S.page = 1; renderList(false); });
+    document.getElementById("qx").addEventListener("click", function () { S.q = ""; document.getElementById("q").value = ""; S.page = 1; renderList(false); });
+    document.getElementById("chips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-c]"); if (!b) return;
+      S.chip = b.getAttribute("data-c"); S.page = 1;
+      Array.prototype.forEach.call(document.querySelectorAll("#chips .gy-chip"), function (x) { x.classList.toggle("on", x === b); });
+      renderList(false);
+    });
+    var pagerHost = document.getElementById("bottompager");
+    pagerHost.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-p]"); if (!b) return;
+      S.page += b.getAttribute("data-p") === "next" ? 1 : -1;
+      renderList(true);
+    });
+    app.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-k]"); if (!b) return;
+      var k = b.getAttribute("data-k");
+      if (k.indexOf("jj:") === 0) openBook(JJ[+k.slice(3)]); else openBook(VIEW[+k]);
+    });
+  }
+
+  function filtered() {
+    var q = norm(S.q.trim());
+    return BOOKS.filter(function (b) {
+      if (S.chip !== "ALL") {
+        if (P.kind === "minguo" && b.shelf !== S.chip) return false;
+        if (P.kind === "sumber" && b.plat !== S.chip) return false;
+      }
+      return !q || b._blob.indexOf(q) >= 0;
+    });
+  }
+
+  function renderList(scroll) {
+    VIEW = filtered();
+    var pages = Math.max(1, Math.ceil(VIEW.length / P.pageSize));
+    if (S.page > pages) S.page = pages;
+    if (S.page < 1) S.page = 1;
+    var start = (S.page - 1) * P.pageSize, slice = VIEW.slice(start, start + P.pageSize);
+    document.getElementById("shinfo").innerHTML = shelfInfo();
+    document.getElementById("grid").innerHTML = slice.length ? slice.map(function (b, k) { return coverHtml(b, String(start + k)); }).join("") :
+      '<div class="gy-empty">Belum ada judul yang cocok. Coba hapus pencarian atau filter.</div>';
+    document.getElementById("cnt").textContent = VIEW.length ?
+      "Menampilkan " + (start + 1) + "–" + (start + slice.length) + " dari " + fmt(VIEW.length) + " judul · total pustaka " + fmt(BOOKS.length) + " judul" :
+      "0 dari " + fmt(BOOKS.length) + " judul";
+    document.getElementById("bottompager").innerHTML = pages > 1 ? '<button type="button" data-p="prev"' + (S.page <= 1 ? " disabled" : "") + '>← Sebelumnya</button><span>Halaman ' + S.page + " / " + pages + '</span><button type="button" data-p="next"' + (S.page >= pages ? " disabled" : "") + ">Berikutnya →</button>" : "";
+    if (scroll) { var top = document.getElementById("cnt").getBoundingClientRect().top + window.scrollY - 90; window.scrollTo(0, Math.max(0, top)); }
+  }
+
+  function renderJJ() {
+    var sec = document.getElementById("jjsec");
+    if (!sec || !JJ.length) return;
+    sec.style.setProperty("--acc", "#0f7f78");
+    sec.innerHTML = '<div class="pv-sec"><span class="gy-kicker">Bagian terpisah · Paling bawah</span><h2 class="pv-h" id="jjh">Pustaka Khusus JJWXC Era Minguo</h2>' +
+      '<p class="pv-d">Novel langsung dari JJWXC disimpan terpisah dan tidak dicampur dengan rak 52shuku di atas.</p></div>' +
+      '<div class="bk-grid">' + JJ.map(function (b, i) { return coverHtml(b, "jj:" + i); }).join("") + "</div>";
+    sec.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-k]"); if (!b) return;
+      openBook(JJ[+b.getAttribute("data-k").slice(3)]);
+    });
+  }
+
+  /* ---------- modal detail (gaya popup asli Baihe Book) ---------- */
+  var modal = document.createElement("div");
+  modal.className = "md md-book"; modal.hidden = true;
+  modal.innerHTML = '<div class="md-back" data-close="1"></div><div class="md-sheet" role="dialog" aria-modal="true" aria-labelledby="mdT">' +
+    '<button type="button" class="md-x" data-close="1" aria-label="Tutup">×</button><div class="md-body" id="mdB"></div></div>';
+  document.body.appendChild(modal);
+  var toast = document.createElement("div"); toast.className = "toast"; toast.hidden = true; document.body.appendChild(toast);
+  var toastT = null;
+  function showToast(m) { toast.textContent = m; toast.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { toast.hidden = true; }, 1800); }
+  function closeModal() { modal.hidden = true; document.documentElement.classList.remove("md-lock"); }
+  modal.addEventListener("click", function (e) {
+    if (e.target.closest("[data-close]")) { closeModal(); return; }
+    var cp = e.target.closest("[data-copy]");
+    if (cp) {
+      var u = cp.getAttribute("data-copy");
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { showToast("Tautan disalin"); }, function () { showToast(u); });
+      else showToast(u);
+    }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+
+  function shelfNameOf(b) {
+    if (P.kind !== "minguo" || b.jj) return "";
+    var s = P.shelves.filter(function (x) { return x.id === b.shelf; })[0];
+    return s ? s.name : "";
+  }
+  function openBook(b) {
+    if (!b) return;
+    var c = colorOf(b);
+    var h = '<div class="md-head"><div class="md-mini" style="--c1:' + c[0] + ";--c2:" + c[1] + '"><span>' + esc((b.t || "").slice(0, 2)) + '</span></div><div class="md-hx">' +
+      '<h2 class="md-t" id="mdT">' + esc(b.t) + '</h2><div class="md-o">' + esc(b.o) + (b.py ? " · " + esc(b.py) : "") + "</div>" +
+      '<div class="md-a">Penulis: <b>' + esc(b.a) + "</b></div></div></div>";
+    h += '<div class="md-badges">';
+    if (b.jj) h += '<span class="gy-b md-jj">JJWXC</span>';
+    if (b.plat) h += '<span class="gy-b ' + (b.plat === "Changpei" ? "md-plat-cp" : "md-plat-fq") + '">' + esc(b.plat === "Changpei" ? "Changpei (Gongzicp)" : "Fanqie (Tomato Novel)") + "</span>";
+    if (b.f) h += '<span class="gy-b md-fav">★ Favorit Baihe Link · Sudah Dibaca</span>';
+    if (b.s) h += '<span class="gy-b md-st">' + esc(b.s) + (b.e ? " · " + esc(b.e) : "") + "</span>";
+    if (b.g) h += '<span class="gy-b md-g">' + esc(b.g) + "</span>";
+    h += "</div>";
+    var meta = [];
+    if (b.p) meta.push(fmt(b.p) + " halaman");
+    if (b.c) meta.push(fmt(b.c) + " bab");
+    if (b.w) meta.push(fmt(b.w) + " kata");
+    if (b.ch) meta.push(esc(b.ch));
+    var sn = shelfNameOf(b);
+    if (sn) meta.push("Rak: " + esc(sn));
+    if (b.jj) meta.push("Pustaka Khusus JJWXC Era Minguo");
+    if (meta.length) h += '<div class="md-meta">' + meta.join(" · ") + "</div>";
+    if (b.tg && b.tg.length) {
+      h += '<div class="gy-tags">';
+      for (var i = 0; i < b.tg.length; i++) h += '<span class="gy-tag">#' + esc(b.tg[i]) + "</span>";
+      h += "</div>";
+    }
+    h += '<h3 class="md-sh">Sinopsis</h3><p class="md-syn">' + (b.sy ? esc(b.sy) : "Sinopsis belum tersedia.") + "</p>";
+    h += '<div class="md-actions">';
+    if (b.u) {
+      var label = b.jj ? "Baca di JJWXC ↗" : (b.plat ? "Baca di " + esc(b.plat) + " ↗" : "Buka Tautan ↗");
+      h += '<a class="gy-btn" href="' + esc(b.u) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>' +
+        '<button type="button" class="gy-btn alt" data-copy="' + esc(b.u) + '">Salin Tautan</button>';
+    }
+    h += "</div>";
+    document.getElementById("mdB").innerHTML = h;
+    modal.hidden = false;
+    document.documentElement.classList.add("md-lock");
+    document.getElementById("mdB").scrollTop = 0;
+    modal.querySelector(".md-x").focus({ preventScroll: true });
+  }
+
+  renderShell();
+  renderList(false);
+  renderJJ();
+
+  var HASH_MINGUO = { shanghai: "SH", panglima: "PG", opera: "OP", intelijen: "IN", kampus: "KP" };
+  var HASH_SUMBER = { changpei: "Changpei", fanqie: "Fanqie" };
+  function applyHash() {
+    var h = (location.hash || "").replace(/^#/, "").toLowerCase();
+    if (!h) return;
+    if (P.kind === "minguo") {
+      if (h === "jjwxc") {
+        var sec = document.getElementById("jjsec");
+        if (sec) setTimeout(function () { sec.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
+        return;
+      }
+      if (HASH_MINGUO[h]) {
+        S.chip = HASH_MINGUO[h]; S.page = 1;
+        Array.prototype.forEach.call(document.querySelectorAll("#chips .gy-chip"), function (x) { x.classList.toggle("on", x.getAttribute("data-c") === S.chip); });
+        renderList(false);
+      }
+    } else if (P.kind === "sumber" && HASH_SUMBER[h]) {
+      S.chip = HASH_SUMBER[h]; S.page = 1;
+      Array.prototype.forEach.call(document.querySelectorAll("#chips .gy-chip"), function (x) { x.classList.toggle("on", x.getAttribute("data-c") === S.chip); });
+      renderList(false);
+    }
+  }
+  window.addEventListener("hashchange", applyHash);
+  applyHash();
+})();
