@@ -19,7 +19,7 @@
       return "Belum terbit";
     }
     if (b.src && b.w) return fmt(b.w) + " kata";
-    return b.p ? fmt(b.p) + " hal." : "";
+    return b.p ? fmt(b.p) + " hal." : (b.ch ? String(b.ch) : "");
   }
   var BOOKS = P.books || [];
   var RECS = P.recs || [];
@@ -27,6 +27,9 @@
   BOOKS.forEach(function (b, i) { b._n = i + 1; b._blob = norm([b.t, b.o, b.py, b.a, b.g, (b.tg || []).join(" "), b.sy].join(" ")); });
   var JJ = P.jj || [];
   JJ.forEach(function (b, i) { b._n = i + 1; });
+  var EXTRA = P.extra || [];
+  EXTRA.forEach(function (b, i) { b._n = i + 1; b._blob = norm([b.t, b.o, b.py, b.a, b.g, (b.tg || []).join(" "), b.sy, b.note, b.gl].join(" ")); });
+  var EVIEW = [];
   var S = { q: "", chip: "ALL", page: 1 };
   var VIEW = [];
   var app = document.getElementById("app");
@@ -35,6 +38,7 @@
   function coverHtml(b, key) {
     var c = colorOf(b), size = sizeLabel(b), marks = "";
     if (b.jj) marks += '<span class="bk-mk bk-jj">JJWXC</span>';
+    if (b.gl) marks += '<span class="bk-mk bk-grp">' + esc(b.gl) + "</span>";
     if (b.f) marks += '<span class="bk-mk" title="Favorit Baihe Link · Sudah Dibaca">★</span>';
     if ((P.kind === "luo" || P.kind === "penulis" || P.kind === "permata") && !b.jj && !b.f && !b.rec) marks += '<span class="bk-mk bk-unread">Belum dibaca</span>';
     return '<div class="bk-cell" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' +
@@ -56,7 +60,7 @@
         h += '<button type="button" class="gy-chip' + (S.chip === s.id ? " on" : "") + '" data-c="' + s.id + '">' + esc(s.short) + " · " + n + "</button>";
       });
     } else if (P.kind === "top2026") {
-      h += '<button type="button" class="gy-chip on" data-c="ALL">52shuku · ' + BOOKS.length + "</button>";
+      h += '<button type="button" class="gy-chip on" data-c="ALL">52shuku · ' + (BOOKS.length + EXTRA.length) + "</button>";
     } else if (P.kind === "luo") {
       var unread = BOOKS.filter(function (b) { return !b.f; }).length;
       var read = BOOKS.filter(function (b) { return b.f; }).length;
@@ -89,7 +93,12 @@
       '<button type="button" class="gy-clear" id="qx">Hapus</button></div></div>';
     h += chipsHtml();
     h += '<div id="shinfo"></div>';
-    h += '<p class="gy-count" id="cnt"></p><div class="bk-grid" id="grid"></div>';
+    if (P.kind === "top2026") {
+      h += '<section class="pv-subshelf" id="top9" aria-labelledby="top9h"><div class="pv-sec"><span class="gy-kicker">Sub-rak 1 · 52shuku</span><h2 class="pv-h" id="top9h">' + esc(P.topTitle || "Top 9 Pilihan 2026 (52shuku)") + '</h2><p class="pv-d">' + esc(P.topDesc || "") + '</p></div><p class="gy-count" id="cnt"></p><div class="bk-grid" id="grid"></div></section>';
+      h += '<section class="pv-subshelf" id="rekomendasi" aria-labelledby="rech"><div class="pv-sec"><span class="gy-kicker">Sub-rak 2 · 52shuku</span><h2 class="pv-h" id="rech">' + esc(P.extraTitle || "Rekomendasi Pilihan Lainnya dari @scallionfingers (52shuku)") + '</h2><p class="pv-d">' + esc(P.extraDesc || "") + '</p></div><p class="gy-count" id="cnt2"></p><div class="bk-grid" id="grid2"></div></section>';
+    } else {
+      h += '<p class="gy-count" id="cnt"></p><div class="bk-grid" id="grid"></div>';
+    }
     app.innerHTML = h;
     document.getElementById("q").addEventListener("input", function (e) { S.q = e.target.value; S.page = 1; renderList(false); });
     document.getElementById("qx").addEventListener("click", function () { S.q = ""; document.getElementById("q").value = ""; S.page = 1; renderList(false); });
@@ -108,7 +117,9 @@
     app.addEventListener("click", function (e) {
       var b = e.target.closest("[data-k]"); if (!b) return;
       var k = b.getAttribute("data-k");
-      if (k.indexOf("jj:") === 0) openBook(JJ[+k.slice(3)]); else openBook(VIEW[+k]);
+      if (k.indexOf("jj:") === 0) openBook(JJ[+k.slice(3)]);
+      else if (k.indexOf("ex:") === 0) openBook(EVIEW[+k.slice(3)]);
+      else openBook(VIEW[+k]);
     });
   }
 
@@ -126,6 +137,18 @@
     });
   }
 
+  function renderExtra() {
+    if (P.kind !== "top2026") return;
+    var grid2 = document.getElementById("grid2");
+    if (!grid2) return;
+    var q = norm(S.q.trim());
+    EVIEW = EXTRA.filter(function (b) { return !q || b._blob.indexOf(q) >= 0; });
+    grid2.innerHTML = EVIEW.length ? EVIEW.map(function (b, k) { return coverHtml(b, "ex:" + k); }).join("") :
+      '<div class="gy-empty">Belum ada judul yang cocok. Coba hapus pencarian atau filter.</div>';
+    var c2 = document.getElementById("cnt2");
+    if (c2) c2.textContent = EVIEW.length ? "Menampilkan " + EVIEW.length + " dari " + EXTRA.length + " judul" : "0 dari " + EXTRA.length + " judul";
+  }
+
   function renderList(scroll) {
     VIEW = filtered();
     var pages = Math.max(1, Math.ceil(VIEW.length / P.pageSize));
@@ -139,6 +162,7 @@
     document.getElementById("cnt").textContent = VIEW.length ?
       "Menampilkan " + (start + 1) + "–" + (start + slice.length) + " dari " + fmt(VIEW.length) + " judul · total pustaka " + fmt(totalLabel) + " judul" :
       "0 dari " + fmt(totalLabel) + " judul";
+    renderExtra();
     document.getElementById("bottompager").innerHTML = pages > 1 ? '<button type="button" data-p="prev"' + (S.page <= 1 ? " disabled" : "") + '>← Sebelumnya</button><span>Halaman ' + S.page + " / " + pages + '</span><button type="button" data-p="next"' + (S.page >= pages ? " disabled" : "") + ">Berikutnya →</button>" : "";
     if (scroll) { var top = document.getElementById("cnt").getBoundingClientRect().top + window.scrollY - 90; window.scrollTo(0, Math.max(0, top)); }
   }
@@ -200,6 +224,7 @@
       '<div class="md-a">Penulis: <b>' + esc(b.a) + "</b></div></div></div>";
     h += '<div class="md-badges">';
     if (b.rk) h += '<span class="gy-b md-st">#' + esc(b.rk) + " · " + esc(b.rt) + "</span>";
+    if (b.gl) h += '<span class="gy-b md-st">' + esc(b.gl) + "</span>";
     if (b.jj) h += '<span class="gy-b md-jj">JJWXC</span>';
     if (b.f) h += '<span class="gy-b md-fav">★ Favorit Baihe Link · Sudah Dibaca</span>';
     if ((P.kind === "luo" || P.kind === "penulis" || P.kind === "permata") && !b.jj && !b.f && !b.rec) h += '<span class="gy-b md-st">Belum dibaca</span>';
@@ -224,6 +249,7 @@
       h += "</div>";
     }
     if (b.one) h += '<p class="pv-sub">Satu kalimat: ' + esc(b.one) + "</p>";
+    if (b.note) h += '<p class="pv-sub">Catatan rekomendasi: ' + esc(b.note) + "</p>";
     h += '<h3 class="md-sh">Sinopsis</h3><p class="md-syn">' + (b.sy ? esc(b.sy) : "Sinopsis belum tersedia.") + "</p>";
     h += '<div class="md-actions">';
     if (b.u) {
@@ -265,7 +291,7 @@
     var h = (location.hash || "").replace(/^#/, "").toLowerCase();
     if (!h) return;
     if (P.kind === "top2026") {
-      var target = h === "jjwxc" ? "jjsec" : (h === "sumber" ? "srcsec" : "");
+      var target = h === "jjwxc" ? "jjsec" : (h === "sumber" ? "srcsec" : (h === "rekomendasi" ? "rekomendasi" : (h === "top9" ? "top9" : "")));
       if (target) {
         var secT = document.getElementById(target);
         if (secT) setTimeout(function () { secT.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);

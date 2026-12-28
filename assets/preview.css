@@ -23,3 +23,6 @@ details.sec-card > summary .gy-chev{transition:transform .2s ease}
 details.sec-card[open] > summary .gy-chev{transform:rotate(180deg)}
 details.sec-card[open] > .gy-list{animation:secOpen .22s ease}
 @keyframes secOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+.bk-grp{font-size:8.5px;letter-spacing:.01em;padding:0 5px;white-space:nowrap}
+.pv-subshelf{display:block}
