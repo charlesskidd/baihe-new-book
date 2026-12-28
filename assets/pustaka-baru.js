@@ -18,6 +18,7 @@
       if (b.w) return fmt(b.w) + " kata";
       return "Belum terbit";
     }
+    if (b.src && b.w) return fmt(b.w) + " kata";
     return b.p ? fmt(b.p) + " hal." : "";
   }
   var BOOKS = P.books || [];
@@ -34,11 +35,12 @@
   function coverHtml(b, key) {
     var c = colorOf(b), size = sizeLabel(b), marks = "";
     if (b.jj) marks += '<span class="bk-mk bk-jj">JJWXC</span>';
+    if (b.src) marks += '<span class="bk-mk bk-jj">Changpei</span>';
     if (b.f) marks += '<span class="bk-mk" title="Favorit Baihe Link · Sudah Dibaca">★</span>';
     if ((P.kind === "luo" || P.kind === "penulis" || P.kind === "permata") && !b.jj && !b.f && !b.rec) marks += '<span class="bk-mk bk-unread">Belum dibaca</span>';
     return '<div class="bk-cell" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' +
       '<button type="button" class="bk" data-k="' + key + '" aria-label="' + esc(b.t) + (size ? " · " + esc(size) : "") + ' — ketuk untuk baca sinopsis">' +
-      '<span class="bk-top"><span class="bk-mks">' + marks + '</span><span class="bk-no">No. ' + b._n + "</span></span>" +
+      '<span class="bk-top"><span class="bk-mks">' + marks + '</span><span class="bk-no">' + (b.rk ? ("#" + b.rk + " · " + b.rt) : ("No. " + b._n)) + "</span></span>" +
       '<span class="bk-mid"><span class="bk-t">' + esc(b.t) + '</span><span class="bk-o">' + origLine(b) + "</span></span>" +
       '<span class="bk-bot"><span class="bk-a">' + esc(b.a) + '</span><span class="bk-rule"></span>' +
       '<span class="bk-foot"><span class="bk-pg">' + (size ? esc(size) : "Sinopsis ›") + "</span></span></span>" +
@@ -54,6 +56,8 @@
         var n = BOOKS.filter(function (b) { return b.shelf === s.id; }).length;
         h += '<button type="button" class="gy-chip' + (S.chip === s.id ? " on" : "") + '" data-c="' + s.id + '">' + esc(s.short) + " · " + n + "</button>";
       });
+    } else if (P.kind === "top2026") {
+      h += '<button type="button" class="gy-chip on" data-c="ALL">52shuku · ' + BOOKS.length + "</button>";
     } else if (P.kind === "luo") {
       var unread = BOOKS.filter(function (b) { return !b.f; }).length;
       var read = BOOKS.filter(function (b) { return b.f; }).length;
@@ -196,7 +200,9 @@
       '<h2 class="md-t" id="mdT">' + esc(b.t) + '</h2><div class="md-o">' + esc(b.o) + (b.py ? " · " + esc(b.py) : "") + "</div>" +
       '<div class="md-a">Penulis: <b>' + esc(b.a) + "</b></div></div></div>";
     h += '<div class="md-badges">';
+    if (b.rk) h += '<span class="gy-b md-st">#' + esc(b.rk) + " · " + esc(b.rt) + "</span>";
     if (b.jj) h += '<span class="gy-b md-jj">JJWXC</span>';
+    if (b.src) h += '<span class="gy-b md-jj">Changpei · Sumber non-52shuku</span>';
     if (b.f) h += '<span class="gy-b md-fav">★ Favorit Baihe Link · Sudah Dibaca</span>';
     if ((P.kind === "luo" || P.kind === "penulis" || P.kind === "permata") && !b.jj && !b.f && !b.rec) h += '<span class="gy-b md-st">Belum dibaca</span>';
     if (b.rec) h += '<span class="gy-b md-st">Rekomendasi se-gaya · Belum dibaca</span>';
@@ -223,7 +229,7 @@
     h += '<h3 class="md-sh">Sinopsis</h3><p class="md-syn">' + (b.sy ? esc(b.sy) : "Sinopsis belum tersedia.") + "</p>";
     h += '<div class="md-actions">';
     if (b.u) {
-      var label = b.jj ? "Baca di JJWXC ↗" : "Buka Tautan ↗";
+      var label = b.jj ? "Baca di JJWXC ↗" : (b.src ? "Baca di Changpei ↗" : "Buka Tautan ↗");
       h += '<a class="gy-btn" href="' + esc(b.u) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>' +
         '<button type="button" class="gy-btn alt" data-copy="' + esc(b.u) + '">Salin Tautan</button>';
     }
@@ -235,14 +241,39 @@
     modal.querySelector(".md-x").focus({ preventScroll: true });
   }
 
+  function renderSrc() {
+    var sec = document.getElementById("srcsec");
+    var SRC = P.src || [];
+    if (!sec || !SRC.length) return;
+    SRC.forEach(function (b, i) { b._n = i + 1; });
+    sec.style.setProperty("--acc", "#8e5c78");
+    sec.innerHTML = '<div class="pv-sec"><span class="gy-kicker">Bagian terpisah · Paling bawah</span><h2 class="pv-h" id="srch">' + esc(P.srcTitle || "Sumber Non-52shuku") + '</h2>' +
+      '<p class="pv-d">' + esc(P.srcDesc || "") + '</p></div>' +
+      '<div class="bk-grid">' + SRC.map(function (b, i) { return coverHtml(b, "src:" + i); }).join("") + "</div>";
+    sec.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-k]"); if (!b) return;
+      var k = b.getAttribute("data-k");
+      if (k.indexOf("src:") === 0) openBook(SRC[+k.slice(4)]);
+    });
+  }
+
   renderShell();
   renderList(false);
   renderJJ();
+  renderSrc();
 
   var HASH_MINGUO = { shanghai: "SH", panglima: "PG", opera: "OP", intelijen: "IN", kampus: "KP" };
   function applyHash() {
     var h = (location.hash || "").replace(/^#/, "").toLowerCase();
     if (!h) return;
+    if (P.kind === "top2026") {
+      var target = h === "jjwxc" ? "jjsec" : (h === "sumber" ? "srcsec" : "");
+      if (target) {
+        var secT = document.getElementById(target);
+        if (secT) setTimeout(function () { secT.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
+      }
+      return;
+    }
     if (P.kind === "minguo") {
       if (h === "jjwxc") {
         var sec = document.getElementById("jjsec");
