@@ -8,12 +8,18 @@
 .pv-shelfhead .gy-badge{margin-top:2px}
 .pv-sub{margin:-2px 2px 10px;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .bk-o .bk-py{color:rgba(255,246,230,.72)}
-.bk-plat{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
 .bk-foot{padding-right:0}
-.md-plat-cp{background:#fdf1df;color:#8a5210}
-.md-plat-fq{background:#fbeaf1;color:#9c3a62}
 .pv-bottompager{margin-top:18px}
 .pv-stack .gy-frow{flex-direction:column;gap:4px}
 .pv-stack .gy-flabel{width:auto;padding-top:0}
 
 .bk-unread{font-size:9px;letter-spacing:.02em}
+
+/* Beranda: setiap bagian tertutup saat halaman dibuka, ketuk judul untuk membuka */
+details.sec-card > summary{list-style:none}
+details.sec-card > summary::-webkit-details-marker{display:none}
+details.sec-card > summary::marker{content:""}
+details.sec-card > summary .gy-chev{transition:transform .2s ease}
+details.sec-card[open] > summary .gy-chev{transform:rotate(180deg)}
+details.sec-card[open] > .gy-list{animation:secOpen .22s ease}
+@keyframes secOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}

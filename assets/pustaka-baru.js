@@ -13,7 +13,6 @@
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
   function origLine(b) { return esc(b.o) + (b.py ? ' · <span class="bk-py">' + esc(b.py) + "</span>" : ""); }
   function sizeLabel(b) {
-    if (P.kind === "sumber") return b.c + " bab · " + Math.round(b.w / 1000) + "k kata";
     if (b.jj) {
       if (b.ch) return b.ch;
       if (b.w) return fmt(b.w) + " kata";
@@ -24,19 +23,19 @@
   var BOOKS = P.books || [];
   var RECS = P.recs || [];
   RECS.forEach(function (b, i) { b._n = i + 1; b.rec = true; b._blob = norm([b.t, b.o, b.py, b.a, b.g, (b.tg || []).join(" "), b.sy].join(" ")); });
-  BOOKS.forEach(function (b, i) { b._n = i + 1; b._blob = norm([b.t, b.o, b.py, b.a, b.g, (b.tg || []).join(" "), b.sy, b.plat || ""].join(" ")); });
+  BOOKS.forEach(function (b, i) { b._n = i + 1; b._blob = norm([b.t, b.o, b.py, b.a, b.g, (b.tg || []).join(" "), b.sy].join(" ")); });
   var JJ = P.jj || [];
   JJ.forEach(function (b, i) { b._n = i + 1; });
   var S = { q: "", chip: "ALL", page: 1 };
   var VIEW = [];
   var app = document.getElementById("app");
+  var grouped = P.kind === "minguo" || P.kind === "permata" || P.kind === "penulis";
 
   function coverHtml(b, key) {
     var c = colorOf(b), size = sizeLabel(b), marks = "";
     if (b.jj) marks += '<span class="bk-mk bk-jj">JJWXC</span>';
-    if (b.plat) marks += '<span class="bk-mk bk-plat">' + esc(b.plat) + "</span>";
     if (b.f) marks += '<span class="bk-mk" title="Favorit Baihe Link · Sudah Dibaca">★</span>';
-    if (P.kind === "luo" && !b.jj && !b.f && !b.rec) marks += '<span class="bk-mk bk-unread">Belum dibaca</span>';
+    if ((P.kind === "luo" || P.kind === "penulis" || P.kind === "permata") && !b.jj && !b.f && !b.rec) marks += '<span class="bk-mk bk-unread">Belum dibaca</span>';
     return '<div class="bk-cell" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' +
       '<button type="button" class="bk" data-k="' + key + '" aria-label="' + esc(b.t) + (size ? " · " + esc(size) : "") + ' — ketuk untuk baca sinopsis">' +
       '<span class="bk-top"><span class="bk-mks">' + marks + '</span><span class="bk-no">No. ' + b._n + "</span></span>" +
@@ -48,8 +47,8 @@
   }
 
   function chipsHtml() {
-    var h = '<div class="gy-filters' + (P.kind === 'minguo' || P.kind === 'luo' ? ' pv-stack' : '') + '"><div class="gy-frow"><span class="gy-flabel">' + (P.kind === "minguo" ? "Rak" : (P.kind === "luo" ? "Rak" : "Sumber")) + '</span><div class="gy-chips" id="chips">';
-    if (P.kind === "minguo") {
+    var h = '<div class="gy-filters pv-stack"><div class="gy-frow"><span class="gy-flabel">' + (P.kind === "penulis" ? "Penulis" : "Rak") + '</span><div class="gy-chips" id="chips">';
+    if (grouped) {
       h += '<button type="button" class="gy-chip' + (S.chip === "ALL" ? " on" : "") + '" data-c="ALL">Semua · ' + BOOKS.length + "</button>";
       P.shelves.forEach(function (s) {
         var n = BOOKS.filter(function (b) { return b.shelf === s.id; }).length;
@@ -62,11 +61,6 @@
       h += '<button type="button" class="gy-chip' + (S.chip === "UNREAD" ? " on" : "") + '" data-c="UNREAD">Belum Dibaca (' + unread + ")</button>";
       h += '<button type="button" class="gy-chip' + (S.chip === "READ" ? " on" : "") + '" data-c="READ">★ Sudah Dibaca (' + read + ")</button>";
       h += '<button type="button" class="gy-chip' + (S.chip === "SEGAYA" ? " on" : "") + '" data-c="SEGAYA">Se-Gaya (' + RECS.length + ")</button>";
-    } else {
-      var cp = BOOKS.filter(function (b) { return b.plat === "Changpei"; }).length, fq = BOOKS.filter(function (b) { return b.plat === "Fanqie"; }).length;
-      h += '<button type="button" class="gy-chip' + (S.chip === "ALL" ? " on" : "") + '" data-c="ALL">Semua (' + BOOKS.length + ")</button>";
-      h += '<button type="button" class="gy-chip' + (S.chip === "Changpei" ? " on" : "") + '" data-c="Changpei">Changpei (' + cp + ")</button>";
-      h += '<button type="button" class="gy-chip' + (S.chip === "Fanqie" ? " on" : "") + '" data-c="Fanqie">Fanqie (' + fq + ")</button>";
     }
     h += "</div></div></div>";
     return h;
@@ -79,7 +73,7 @@
       if (S.chip === "READ") return '<div class="pv-shelfhead"><h2 class="pv-h">★ Sudah Dibaca · Favorit Baihe Link</h2><span class="gy-badge">' + BOOKS.filter(function (b) { return b.f; }).length + '</span></div><p class="pv-sub">Novel Luò Xiǎo Pài yang sudah masuk Favorit Baihe Link.</p>';
       return "";
     }
-    if (P.kind !== "minguo" || S.chip === "ALL") return "";
+    if (!grouped || S.chip === "ALL") return "";
     var s = P.shelves.filter(function (x) { return x.id === S.chip; })[0];
     if (!s) return "";
     var n = BOOKS.filter(function (b) { return b.shelf === s.id; }).length;
@@ -121,8 +115,7 @@
     if (P.kind === "luo" && S.chip === "SEGAYA") src = RECS;
     return src.filter(function (b) {
       if (S.chip !== "ALL" && S.chip !== "SEGAYA") {
-        if (P.kind === "minguo" && b.shelf !== S.chip) return false;
-        if (P.kind === "sumber" && b.plat !== S.chip) return false;
+        if (grouped && b.shelf !== S.chip) return false;
         if (P.kind === "luo" && S.chip === "UNREAD" && b.f) return false;
         if (P.kind === "luo" && S.chip === "READ" && !b.f) return false;
       }
@@ -156,9 +149,17 @@
     sec.innerHTML = '<div class="pv-sec"><span class="gy-kicker">Bagian terpisah · Paling bawah</span><h2 class="pv-h" id="jjh">' + esc(jjTitle) + '</h2>' +
       '<p class="pv-d">' + esc(jjDesc) + '</p></div>' +
       '<div class="bk-grid">' + JJ.map(function (b, i) { return coverHtml(b, "jj:" + i); }).join("") + "</div>";
+    var MORE = P.jjMore || [];
+    MORE.forEach(function (x, i) { x._n = i + 1; x._more = true; });
+    if (MORE.length) {
+      sec.innerHTML += '<div class="pv-sec pv-jjmore"><span class="gy-kicker">Sub-rak JJWXC · Terpisah</span><h2 class="pv-h" id="jjmoreh">' + esc(P.jjMoreTitle || "Rekomendasi JJWXC") + '</h2>' +
+        '<p class="pv-d">' + esc(P.jjMoreDesc || "") + '</p></div>' +
+        '<div class="bk-grid">' + MORE.map(function (x, i) { return coverHtml(x, "jm:" + i); }).join("") + "</div>";
+    }
     sec.addEventListener("click", function (e) {
       var b = e.target.closest("[data-k]"); if (!b) return;
-      openBook(JJ[+b.getAttribute("data-k").slice(3)]);
+      var k = b.getAttribute("data-k");
+      if (k.indexOf("jm:") === 0) openBook(MORE[+k.slice(3)]); else openBook(JJ[+k.slice(3)]);
     });
   }
 
@@ -184,7 +185,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
   function shelfNameOf(b) {
-    if (P.kind !== "minguo" || b.jj) return "";
+    if (!grouped || b.jj) return "";
     var s = P.shelves.filter(function (x) { return x.id === b.shelf; })[0];
     return s ? s.name : "";
   }
@@ -196,9 +197,8 @@
       '<div class="md-a">Penulis: <b>' + esc(b.a) + "</b></div></div></div>";
     h += '<div class="md-badges">';
     if (b.jj) h += '<span class="gy-b md-jj">JJWXC</span>';
-    if (b.plat) h += '<span class="gy-b ' + (b.plat === "Changpei" ? "md-plat-cp" : "md-plat-fq") + '">' + esc(b.plat === "Changpei" ? "Changpei (Gongzicp)" : "Fanqie (Tomato Novel)") + "</span>";
     if (b.f) h += '<span class="gy-b md-fav">★ Favorit Baihe Link · Sudah Dibaca</span>';
-    if (P.kind === "luo" && !b.jj && !b.f && !b.rec) h += '<span class="gy-b md-st">Belum dibaca</span>';
+    if ((P.kind === "luo" || P.kind === "penulis" || P.kind === "permata") && !b.jj && !b.f && !b.rec) h += '<span class="gy-b md-st">Belum dibaca</span>';
     if (b.rec) h += '<span class="gy-b md-st">Rekomendasi se-gaya · Belum dibaca</span>';
     if (b.s) h += '<span class="gy-b md-st">' + esc(b.s) + (b.e ? " · " + esc(b.e) : "") + "</span>";
     if (b.g) h += '<span class="gy-b md-g">' + esc(b.g) + "</span>";
@@ -207,12 +207,12 @@
     if (b.p) meta.push(fmt(b.p) + " halaman");
     if (b.c) meta.push(fmt(b.c) + " bab");
     if (b.w) meta.push(fmt(b.w) + " kata");
-    else if (b.jj && P.kind === "luo") meta.push("Belum terbit, 0 kata");
+    else if (b.jj && P.kind === "luo" && !b.ch) meta.push("Belum terbit, 0 kata");
     if (b.ch) meta.push(esc(b.ch));
     if (b.pov) meta.push(esc(b.pov));
     var sn = shelfNameOf(b);
     if (sn) meta.push("Rak: " + esc(sn));
-    if (b.jj) meta.push(P.jjTitle || "Pustaka Khusus JJWXC Era Minguo");
+    if (b.jj) meta.push(b._more ? (P.jjMoreTitle || "Rekomendasi JJWXC") : (P.jjTitle || "Pustaka Khusus JJWXC Era Minguo"));
     if (meta.length) h += '<div class="md-meta">' + meta.join(" · ") + "</div>";
     if (b.tg && b.tg.length) {
       h += '<div class="gy-tags">';
@@ -223,7 +223,7 @@
     h += '<h3 class="md-sh">Sinopsis</h3><p class="md-syn">' + (b.sy ? esc(b.sy) : "Sinopsis belum tersedia.") + "</p>";
     h += '<div class="md-actions">';
     if (b.u) {
-      var label = b.jj ? "Baca di JJWXC ↗" : (b.plat ? "Baca di " + esc(b.plat) + " ↗" : "Buka Tautan ↗");
+      var label = b.jj ? "Baca di JJWXC ↗" : "Buka Tautan ↗";
       h += '<a class="gy-btn" href="' + esc(b.u) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>' +
         '<button type="button" class="gy-btn alt" data-copy="' + esc(b.u) + '">Salin Tautan</button>';
     }
@@ -240,7 +240,6 @@
   renderJJ();
 
   var HASH_MINGUO = { shanghai: "SH", panglima: "PG", opera: "OP", intelijen: "IN", kampus: "KP" };
-  var HASH_SUMBER = { changpei: "Changpei", fanqie: "Fanqie" };
   function applyHash() {
     var h = (location.hash || "").replace(/^#/, "").toLowerCase();
     if (!h) return;
@@ -267,10 +266,13 @@
         Array.prototype.forEach.call(document.querySelectorAll("#chips .gy-chip"), function (x) { x.classList.toggle("on", x.getAttribute("data-c") === S.chip); });
         renderList(false);
       }
-    } else if (P.kind === "sumber" && HASH_SUMBER[h]) {
-      S.chip = HASH_SUMBER[h]; S.page = 1;
-      Array.prototype.forEach.call(document.querySelectorAll("#chips .gy-chip"), function (x) { x.classList.toggle("on", x.getAttribute("data-c") === S.chip); });
-      renderList(false);
+    } else if (grouped && P.kind !== "minguo") {
+      var hs = P.shelves.filter(function (x) { return x.slug === h || x.id.toLowerCase() === h; })[0];
+      if (hs) {
+        S.chip = hs.id; S.page = 1;
+        Array.prototype.forEach.call(document.querySelectorAll("#chips .gy-chip"), function (x) { x.classList.toggle("on", x.getAttribute("data-c") === S.chip); });
+        renderList(false);
+      }
     }
   }
   window.addEventListener("hashchange", applyHash);
