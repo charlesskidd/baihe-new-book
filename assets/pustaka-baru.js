@@ -35,7 +35,6 @@
   function coverHtml(b, key) {
     var c = colorOf(b), size = sizeLabel(b), marks = "";
     if (b.jj) marks += '<span class="bk-mk bk-jj">JJWXC</span>';
-    if (b.src) marks += '<span class="bk-mk bk-jj">Changpei</span>';
     if (b.f) marks += '<span class="bk-mk" title="Favorit Baihe Link · Sudah Dibaca">★</span>';
     if ((P.kind === "luo" || P.kind === "penulis" || P.kind === "permata") && !b.jj && !b.f && !b.rec) marks += '<span class="bk-mk bk-unread">Belum dibaca</span>';
     return '<div class="bk-cell" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' +
@@ -202,7 +201,6 @@
     h += '<div class="md-badges">';
     if (b.rk) h += '<span class="gy-b md-st">#' + esc(b.rk) + " · " + esc(b.rt) + "</span>";
     if (b.jj) h += '<span class="gy-b md-jj">JJWXC</span>';
-    if (b.src) h += '<span class="gy-b md-jj">Changpei · Sumber non-52shuku</span>';
     if (b.f) h += '<span class="gy-b md-fav">★ Favorit Baihe Link · Sudah Dibaca</span>';
     if ((P.kind === "luo" || P.kind === "penulis" || P.kind === "permata") && !b.jj && !b.f && !b.rec) h += '<span class="gy-b md-st">Belum dibaca</span>';
     if (b.rec) h += '<span class="gy-b md-st">Rekomendasi se-gaya · Belum dibaca</span>';
@@ -229,7 +227,7 @@
     h += '<h3 class="md-sh">Sinopsis</h3><p class="md-syn">' + (b.sy ? esc(b.sy) : "Sinopsis belum tersedia.") + "</p>";
     h += '<div class="md-actions">';
     if (b.u) {
-      var label = b.jj ? "Baca di JJWXC ↗" : (b.src ? "Baca di Changpei ↗" : "Buka Tautan ↗");
+      var label = b.jj ? "Baca di JJWXC ↗" : "Buka Tautan ↗";
       h += '<a class="gy-btn" href="' + esc(b.u) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>' +
         '<button type="button" class="gy-btn alt" data-copy="' + esc(b.u) + '">Salin Tautan</button>';
     }
