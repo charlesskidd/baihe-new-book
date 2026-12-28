@@ -14,10 +14,16 @@
   function origLine(b) { return esc(b.o) + (b.py ? ' · <span class="bk-py">' + esc(b.py) + "</span>" : ""); }
   function sizeLabel(b) {
     if (P.kind === "sumber") return b.c + " bab · " + Math.round(b.w / 1000) + "k kata";
-    if (b.jj) return b.ch || "";
+    if (b.jj) {
+      if (b.ch) return b.ch;
+      if (b.w) return fmt(b.w) + " kata";
+      return "Belum terbit";
+    }
     return b.p ? fmt(b.p) + " hal." : "";
   }
   var BOOKS = P.books || [];
+  var RECS = P.recs || [];
+  RECS.forEach(function (b, i) { b._n = i + 1; b.rec = true; b._blob = norm([b.t, b.o, b.py, b.a, b.g, (b.tg || []).join(" "), b.sy].join(" ")); });
   BOOKS.forEach(function (b, i) { b._n = i + 1; b._blob = norm([b.t, b.o, b.py, b.a, b.g, (b.tg || []).join(" "), b.sy, b.plat || ""].join(" ")); });
   var JJ = P.jj || [];
   JJ.forEach(function (b, i) { b._n = i + 1; });
@@ -30,6 +36,7 @@
     if (b.jj) marks += '<span class="bk-mk bk-jj">JJWXC</span>';
     if (b.plat) marks += '<span class="bk-mk bk-plat">' + esc(b.plat) + "</span>";
     if (b.f) marks += '<span class="bk-mk" title="Favorit Baihe Link · Sudah Dibaca">★</span>';
+    if (P.kind === "luo" && !b.jj && !b.f && !b.rec) marks += '<span class="bk-mk bk-unread">Belum dibaca</span>';
     return '<div class="bk-cell" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' +
       '<button type="button" class="bk" data-k="' + key + '" aria-label="' + esc(b.t) + (size ? " · " + esc(size) : "") + ' — ketuk untuk baca sinopsis">' +
       '<span class="bk-top"><span class="bk-mks">' + marks + '</span><span class="bk-no">No. ' + b._n + "</span></span>" +
@@ -41,13 +48,20 @@
   }
 
   function chipsHtml() {
-    var h = '<div class="gy-filters' + (P.kind === 'minguo' ? ' pv-stack' : '') + '"><div class="gy-frow"><span class="gy-flabel">' + (P.kind === "minguo" ? "Rak" : "Sumber") + '</span><div class="gy-chips" id="chips">';
+    var h = '<div class="gy-filters' + (P.kind === 'minguo' || P.kind === 'luo' ? ' pv-stack' : '') + '"><div class="gy-frow"><span class="gy-flabel">' + (P.kind === "minguo" ? "Rak" : (P.kind === "luo" ? "Rak" : "Sumber")) + '</span><div class="gy-chips" id="chips">';
     if (P.kind === "minguo") {
       h += '<button type="button" class="gy-chip' + (S.chip === "ALL" ? " on" : "") + '" data-c="ALL">Semua · ' + BOOKS.length + "</button>";
       P.shelves.forEach(function (s) {
         var n = BOOKS.filter(function (b) { return b.shelf === s.id; }).length;
         h += '<button type="button" class="gy-chip' + (S.chip === s.id ? " on" : "") + '" data-c="' + s.id + '">' + esc(s.short) + " · " + n + "</button>";
       });
+    } else if (P.kind === "luo") {
+      var unread = BOOKS.filter(function (b) { return !b.f; }).length;
+      var read = BOOKS.filter(function (b) { return b.f; }).length;
+      h += '<button type="button" class="gy-chip' + (S.chip === "ALL" ? " on" : "") + '" data-c="ALL">Semua (' + BOOKS.length + ")</button>";
+      h += '<button type="button" class="gy-chip' + (S.chip === "UNREAD" ? " on" : "") + '" data-c="UNREAD">Belum Dibaca (' + unread + ")</button>";
+      h += '<button type="button" class="gy-chip' + (S.chip === "READ" ? " on" : "") + '" data-c="READ">★ Sudah Dibaca (' + read + ")</button>";
+      h += '<button type="button" class="gy-chip' + (S.chip === "SEGAYA" ? " on" : "") + '" data-c="SEGAYA">Se-Gaya (' + RECS.length + ")</button>";
     } else {
       var cp = BOOKS.filter(function (b) { return b.plat === "Changpei"; }).length, fq = BOOKS.filter(function (b) { return b.plat === "Fanqie"; }).length;
       h += '<button type="button" class="gy-chip' + (S.chip === "ALL" ? " on" : "") + '" data-c="ALL">Semua (' + BOOKS.length + ")</button>";
@@ -59,6 +73,12 @@
   }
 
   function shelfInfo() {
+    if (P.kind === "luo") {
+      if (S.chip === "SEGAYA") return '<div class="pv-shelfhead"><h2 class="pv-h">Rekomendasi Se-Gaya (Belum Dibaca)</h2><span class="gy-badge">' + RECS.length + '</span></div><p class="pv-sub">20 novel murni 52shuku dari penulis lain yang belum ada di Favorit Baihe Link, cocok dengan ABO, Masuk ke Novel, dan Romantis Manis.</p>';
+      if (S.chip === "UNREAD") return '<div class="pv-shelfhead"><h2 class="pv-h">Belum Dibaca dari Luò Xiǎo Pài</h2><span class="gy-badge">' + BOOKS.filter(function (b) { return !b.f; }).length + '</span></div><p class="pv-sub">Novel 52shuku Luò Xiǎo Pài yang belum ada di Favorit Baihe Link.</p>';
+      if (S.chip === "READ") return '<div class="pv-shelfhead"><h2 class="pv-h">★ Sudah Dibaca · Favorit Baihe Link</h2><span class="gy-badge">' + BOOKS.filter(function (b) { return b.f; }).length + '</span></div><p class="pv-sub">Novel Luò Xiǎo Pài yang sudah masuk Favorit Baihe Link.</p>';
+      return "";
+    }
     if (P.kind !== "minguo" || S.chip === "ALL") return "";
     var s = P.shelves.filter(function (x) { return x.id === S.chip; })[0];
     if (!s) return "";
@@ -97,10 +117,14 @@
 
   function filtered() {
     var q = norm(S.q.trim());
-    return BOOKS.filter(function (b) {
-      if (S.chip !== "ALL") {
+    var src = BOOKS;
+    if (P.kind === "luo" && S.chip === "SEGAYA") src = RECS;
+    return src.filter(function (b) {
+      if (S.chip !== "ALL" && S.chip !== "SEGAYA") {
         if (P.kind === "minguo" && b.shelf !== S.chip) return false;
         if (P.kind === "sumber" && b.plat !== S.chip) return false;
+        if (P.kind === "luo" && S.chip === "UNREAD" && b.f) return false;
+        if (P.kind === "luo" && S.chip === "READ" && !b.f) return false;
       }
       return !q || b._blob.indexOf(q) >= 0;
     });
@@ -115,9 +139,10 @@
     document.getElementById("shinfo").innerHTML = shelfInfo();
     document.getElementById("grid").innerHTML = slice.length ? slice.map(function (b, k) { return coverHtml(b, String(start + k)); }).join("") :
       '<div class="gy-empty">Belum ada judul yang cocok. Coba hapus pencarian atau filter.</div>';
+    var totalLabel = (P.kind === "luo" && S.chip === "SEGAYA") ? RECS.length : BOOKS.length;
     document.getElementById("cnt").textContent = VIEW.length ?
-      "Menampilkan " + (start + 1) + "–" + (start + slice.length) + " dari " + fmt(VIEW.length) + " judul · total pustaka " + fmt(BOOKS.length) + " judul" :
-      "0 dari " + fmt(BOOKS.length) + " judul";
+      "Menampilkan " + (start + 1) + "–" + (start + slice.length) + " dari " + fmt(VIEW.length) + " judul · total pustaka " + fmt(totalLabel) + " judul" :
+      "0 dari " + fmt(totalLabel) + " judul";
     document.getElementById("bottompager").innerHTML = pages > 1 ? '<button type="button" data-p="prev"' + (S.page <= 1 ? " disabled" : "") + '>← Sebelumnya</button><span>Halaman ' + S.page + " / " + pages + '</span><button type="button" data-p="next"' + (S.page >= pages ? " disabled" : "") + ">Berikutnya →</button>" : "";
     if (scroll) { var top = document.getElementById("cnt").getBoundingClientRect().top + window.scrollY - 90; window.scrollTo(0, Math.max(0, top)); }
   }
@@ -126,8 +151,10 @@
     var sec = document.getElementById("jjsec");
     if (!sec || !JJ.length) return;
     sec.style.setProperty("--acc", "#0f7f78");
-    sec.innerHTML = '<div class="pv-sec"><span class="gy-kicker">Bagian terpisah · Paling bawah</span><h2 class="pv-h" id="jjh">Pustaka Khusus JJWXC Era Minguo</h2>' +
-      '<p class="pv-d">Novel langsung dari JJWXC disimpan terpisah dan tidak dicampur dengan rak 52shuku di atas.</p></div>' +
+    var jjTitle = P.jjTitle || "Pustaka Khusus JJWXC Era Minguo";
+    var jjDesc = P.jjDesc || "Novel langsung dari JJWXC disimpan terpisah dan tidak dicampur dengan rak 52shuku di atas.";
+    sec.innerHTML = '<div class="pv-sec"><span class="gy-kicker">Bagian terpisah · Paling bawah</span><h2 class="pv-h" id="jjh">' + esc(jjTitle) + '</h2>' +
+      '<p class="pv-d">' + esc(jjDesc) + '</p></div>' +
       '<div class="bk-grid">' + JJ.map(function (b, i) { return coverHtml(b, "jj:" + i); }).join("") + "</div>";
     sec.addEventListener("click", function (e) {
       var b = e.target.closest("[data-k]"); if (!b) return;
@@ -171,6 +198,8 @@
     if (b.jj) h += '<span class="gy-b md-jj">JJWXC</span>';
     if (b.plat) h += '<span class="gy-b ' + (b.plat === "Changpei" ? "md-plat-cp" : "md-plat-fq") + '">' + esc(b.plat === "Changpei" ? "Changpei (Gongzicp)" : "Fanqie (Tomato Novel)") + "</span>";
     if (b.f) h += '<span class="gy-b md-fav">★ Favorit Baihe Link · Sudah Dibaca</span>';
+    if (P.kind === "luo" && !b.jj && !b.f && !b.rec) h += '<span class="gy-b md-st">Belum dibaca</span>';
+    if (b.rec) h += '<span class="gy-b md-st">Rekomendasi se-gaya · Belum dibaca</span>';
     if (b.s) h += '<span class="gy-b md-st">' + esc(b.s) + (b.e ? " · " + esc(b.e) : "") + "</span>";
     if (b.g) h += '<span class="gy-b md-g">' + esc(b.g) + "</span>";
     h += "</div>";
@@ -178,16 +207,19 @@
     if (b.p) meta.push(fmt(b.p) + " halaman");
     if (b.c) meta.push(fmt(b.c) + " bab");
     if (b.w) meta.push(fmt(b.w) + " kata");
+    else if (b.jj && P.kind === "luo") meta.push("Belum terbit, 0 kata");
     if (b.ch) meta.push(esc(b.ch));
+    if (b.pov) meta.push(esc(b.pov));
     var sn = shelfNameOf(b);
     if (sn) meta.push("Rak: " + esc(sn));
-    if (b.jj) meta.push("Pustaka Khusus JJWXC Era Minguo");
+    if (b.jj) meta.push(P.jjTitle || "Pustaka Khusus JJWXC Era Minguo");
     if (meta.length) h += '<div class="md-meta">' + meta.join(" · ") + "</div>";
     if (b.tg && b.tg.length) {
       h += '<div class="gy-tags">';
       for (var i = 0; i < b.tg.length; i++) h += '<span class="gy-tag">#' + esc(b.tg[i]) + "</span>";
       h += "</div>";
     }
+    if (b.one) h += '<p class="pv-sub">Satu kalimat: ' + esc(b.one) + "</p>";
     h += '<h3 class="md-sh">Sinopsis</h3><p class="md-syn">' + (b.sy ? esc(b.sy) : "Sinopsis belum tersedia.") + "</p>";
     h += '<div class="md-actions">';
     if (b.u) {
@@ -220,6 +252,18 @@
       }
       if (HASH_MINGUO[h]) {
         S.chip = HASH_MINGUO[h]; S.page = 1;
+        Array.prototype.forEach.call(document.querySelectorAll("#chips .gy-chip"), function (x) { x.classList.toggle("on", x.getAttribute("data-c") === S.chip); });
+        renderList(false);
+      }
+    } else if (P.kind === "luo") {
+      if (h === "jjwxc") {
+        var sec2 = document.getElementById("jjsec");
+        if (sec2) setTimeout(function () { sec2.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
+        return;
+      }
+      var map = { "belum-dibaca": "UNREAD", "sudah-dibaca": "READ", segaya: "SEGAYA" };
+      if (map[h]) {
+        S.chip = map[h]; S.page = 1;
         Array.prototype.forEach.call(document.querySelectorAll("#chips .gy-chip"), function (x) { x.classList.toggle("on", x.getAttribute("data-c") === S.chip); });
         renderList(false);
       }
