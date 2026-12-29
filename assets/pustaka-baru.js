@@ -3,8 +3,8 @@
   "use strict";
   var P = window.PREVIEW || {};
   var PALETTE = [
-    ["#b85d72", "#9d4a5f"], ["#c06c52", "#a55a42"], ["#6e4b7a", "#5a3c65"], ["#4c6b8a", "#3d5873"], ["#4a7c6f", "#3b665b"],
-    ["#b8843b", "#9a6d2e"], ["#8c3b4a", "#73303d"], ["#525e8c", "#434d75"], ["#657a4c", "#52653d"], ["#8e5c78", "#764b63"]
+    ["var(--cover-1)", "var(--cover-1-end)"], ["var(--cover-2)", "var(--cover-2-end)"], ["var(--cover-3)", "var(--cover-3-end)"], ["var(--cover-4)", "var(--cover-4-end)"], ["var(--cover-5)", "var(--cover-5-end)"],
+    ["var(--cover-6)", "var(--cover-6-end)"], ["var(--cover-7)", "var(--cover-7-end)"], ["var(--cover-8)", "var(--cover-8-end)"], ["var(--cover-9)", "var(--cover-9-end)"], ["var(--cover-10)", "var(--cover-10-end)"]
   ];
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmt(n) { return Number(n || 0).toLocaleString("id-ID"); }
@@ -170,7 +170,7 @@
   function renderJJ() {
     var sec = document.getElementById("jjsec");
     if (!sec || !JJ.length) return;
-    sec.style.setProperty("--acc", "#0f7f78");
+    sec.style.setProperty("--acc", "var(--p-primary)");
     var jjTitle = P.jjTitle || "Pustaka Khusus JJWXC Era Minguo";
     var jjDesc = P.jjDesc || "Novel langsung dari JJWXC disimpan terpisah dan tidak dicampur dengan rak 52shuku di atas.";
     sec.innerHTML = '<div class="pv-sec"><span class="gy-kicker">Bagian terpisah · Paling bawah</span><h2 class="pv-h" id="jjh">' + esc(jjTitle) + '</h2>' +
@@ -270,7 +270,7 @@
     var SRC = P.src || [];
     if (!sec || !SRC.length) return;
     SRC.forEach(function (b, i) { b._n = i + 1; });
-    sec.style.setProperty("--acc", "#8e5c78");
+    sec.style.setProperty("--acc", "var(--cover-10)");
     sec.innerHTML = '<div class="pv-sec"><span class="gy-kicker">Bagian terpisah · Paling bawah</span><h2 class="pv-h" id="srch">' + esc(P.srcTitle || "Sumber Non-52shuku") + '</h2>' +
       '<p class="pv-d">' + esc(P.srcDesc || "") + '</p></div>' +
       '<div class="bk-grid">' + SRC.map(function (b, i) { return coverHtml(b, "src:" + i); }).join("") + "</div>";

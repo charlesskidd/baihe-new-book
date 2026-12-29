@@ -1,5 +1,5 @@
 /* Pratinjau pustaka baru — tambahan kecil di atas gaya asli Baihe Book (palet & font tidak diubah) */
-.pv-sec{margin:26px 0 10px;padding:14px 14px 12px;border:1px solid var(--secB);border-left:5px solid var(--acc);border-radius:18px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 9%,var(--card)),var(--card));box-shadow:0 2px 10px var(--shadow)}
+.pv-sec{margin:26px 0 10px;padding:14px 14px 12px;border:1px solid var(--secB);border-left:5px solid var(--acc);border-radius:18px;background:var(--p-surface);box-shadow:0 2px 10px var(--shadow)}
 .pv-sec .gy-kicker{display:block}
 .pv-h{margin:3px 0 4px;font-size:19px;line-height:1.28;font-weight:900;color:var(--title)}
 .pv-d{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
@@ -7,7 +7,7 @@
 .pv-shelfhead .pv-h{flex:1;min-width:0;font-size:17px}
 .pv-shelfhead .gy-badge{margin-top:2px}
 .pv-sub{margin:-2px 2px 10px;font-size:12.5px;line-height:1.5;color:var(--muted)}
-.bk-o .bk-py{color:rgba(255,246,230,.72)}
+.bk-o .bk-py{color:rgba(var(--p-surface-rgb),0.72)}
 .bk-foot{padding-right:0}
 .pv-bottompager{margin-top:18px}
 .pv-stack .gy-frow{flex-direction:column;gap:4px}
@@ -37,10 +37,10 @@ details.sec-card[open] > .gy-list{animation:secOpen .22s ease}
 .mh-card[hidden]{display:none}
 .mh-open{display:flex;flex-direction:column;flex:1;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
 .mh-open:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.mh-cover{position:relative;display:block;width:100%;aspect-ratio:2/3;background:linear-gradient(160deg,#fdeef4,#e6faf7);border-bottom:1px solid var(--heroB);overflow:hidden}
+.mh-cover{position:relative;display:block;width:100%;aspect-ratio:2/3;background:var(--p-tint);border-bottom:1px solid var(--heroB);overflow:hidden}
 .mh-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 .mh-cover.mh-wide img{object-fit:contain;object-position:center}
-.mh-no{position:absolute;top:7px;left:7px;padding:2px 7px;border-radius:999px;background:rgba(90,35,64,.72);color:#fff8ef;font-size:10.5px;font-weight:800;letter-spacing:.04em}
+.mh-no{position:absolute;top:7px;left:7px;padding:2px 7px;border-radius:999px;background:rgba(var(--p-shadow-rgb),0.72);color:var(--p-on-primary);font-size:10.5px;font-weight:800;letter-spacing:.04em}
 .mh-info{display:flex;flex-direction:column;gap:3px;padding:9px 10px 6px;min-width:0}
 .mh-t{display:block;font-size:14.5px;font-weight:800;line-height:1.28;color:var(--title);overflow-wrap:anywhere}
 .mh-o{display:block;font-size:11.5px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
@@ -55,14 +55,14 @@ details.sec-card[open] > .gy-list{animation:secOpen .22s ease}
 .mh-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
 .mh-tag{font-size:10.5px;color:var(--muted);border:1px dashed var(--toolB);border-radius:7px;padding:1px 5px;font-weight:600}
 .mh-links{display:flex;flex-wrap:wrap;gap:5px;padding:6px 8px 9px;margin-top:auto}
-.mh-btn{flex:1 1 100%; white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:5px 6px;border-radius:10px;font-size:11.5px;font-weight:800;text-decoration:none;text-align:center;line-height:1.2;border:1px solid var(--accent);background:var(--accent);color:#fff}
+.mh-btn{flex:1 1 100%; white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:5px 6px;border-radius:10px;font-size:11.5px;font-weight:800;text-decoration:none;text-align:center;line-height:1.2;border:1px solid var(--accent);background:var(--accent);color:var(--p-on-primary)}
 .mh-btn.mh-mdx{background:var(--card);color:var(--accent);border-color:var(--toolB)}
 .mh-btn.mh-alt{background:var(--tealBg);color:var(--teal);border-color:var(--teal)}
 .mh-shelf{scroll-margin-top:12px}
 .mh-pager[hidden]{display:none}
 .gy-chip{text-decoration:none}
 a.gy-chip{display:inline-flex;align-items:center}
-.mh-md-cover{flex:none;width:96px;aspect-ratio:2/3;border-radius:4px 9px 9px 4px;overflow:hidden;border:1px solid var(--heroB);background:linear-gradient(160deg,#fdeef4,#e6faf7);box-shadow:0 4px 12px rgba(60,20,40,.2)}
+.mh-md-cover{flex:none;width:96px;aspect-ratio:2/3;border-radius:4px 9px 9px 4px;overflow:hidden;border:1px solid var(--heroB);background:var(--p-tint);box-shadow:0 4px 12px rgba(var(--p-shadow-rgb),0.2)}
 .mh-md-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 .mh-md-en{font-size:12.5px;font-style:italic}
 .mh-md-actions .gy-btn{flex:1 1 120px}

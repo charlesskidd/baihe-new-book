@@ -108,7 +108,7 @@
   function openBook(b) {
     if (!b) return;
     var cell = document.querySelector('.bk[data-i="' + DATA.indexOf(b) + '"]');
-    var c1 = "#b85d72", c2 = "#9d4a5f";
+    var c1 = "var(--cover-1)", c2 = "var(--cover-1-end)";
     if (cell) { var cs = getComputedStyle(cell.parentNode); c1 = cs.getPropertyValue("--c1").trim() || c1; c2 = cs.getPropertyValue("--c2").trim() || c2; }
     var h = '<div class="md-head"><div class="md-mini" style="--c1:' + c1 + ";--c2:" + c2 + '"><span>' + esc((b.t || "").slice(0, 2)) + '</span></div><div class="md-hx">' +
       '<h2 class="md-t" id="mdT">' + esc(b.t) + '</h2><div class="md-o">' + esc(b.o) + (b.py ? " · " + esc(b.py) : "") + "</div>" +
