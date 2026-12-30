@@ -13,7 +13,7 @@
 .pv-stack .gy-frow{flex-direction:column;gap:4px}
 .pv-stack .gy-flabel{width:auto;padding-top:0}
 
-.bk-unread{font-size:9px;letter-spacing:.02em}
+.bk-unread{font-size:11px;letter-spacing:.02em}
 
 /* Beranda: setiap bagian tertutup saat halaman dibuka, ketuk judul untuk membuka */
 details.sec-card > summary{list-style:none}
