@@ -208,3 +208,6 @@
 .gy-hero{background:var(--p-tint-2)}
 
 .md-syn p{margin:0 0 12px}.md-syn p:last-child{margin-bottom:0}
+
+.md-actions .gy-btn { flex: 1 1 calc(50% - 8px); min-width: 0; text-align: center; box-sizing: border-box; }
+.md-actions.mh-md-actions .gy-btn { flex: 1 1 calc(50% - 8px); width: auto; }

@@ -114,6 +114,8 @@
     (b.links || []).forEach(function (l) {
       h += '<a class="gy-btn' + (l.k === "mgo" ? "" : " alt") + '" href="' + esc(l.u) + '" target="_blank" rel="noopener noreferrer">' + esc(l.l) + " ↗</a>";
     });
+        if (b.links && b.links.length && b.links[0].u) h += '<button type="button" class="gy-btn alt" data-mh-copy="' + esc(b.links[0].u) + '">Salin Tautan</button>';
+        h += window.baiheDiscoveryActions(b);
     h += "</div>";
     document.getElementById("mdB").innerHTML = h;
     modal.hidden = false;
