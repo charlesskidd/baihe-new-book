@@ -3,6 +3,18 @@
   "use strict";
   var DATA = window.MANHUA || [];
   var PAGE = 12;
+  function synHTML(t) {
+    t = String(t || "").replace(/\r/g, "").trim();
+    var parts = t.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (parts.length <= 1 && t.length > 320) {
+      var sents = t.match(/[^.!?…]+[.!?…]+["”’)]*\s*|[^.!?…]+$/g) || [t], cur = "";
+      parts = [];
+      sents.forEach(function (s) { cur += s; if (cur.length >= 260) { parts.push(cur.trim()); cur = ""; } });
+      cur = cur.trim();
+      if (cur) { if (parts.length && cur.length < 80) parts[parts.length - 1] += " " + cur; else parts.push(cur); }
+    }
+    return parts.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+  }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
   DATA.forEach(function (b) { b._blob = norm([b.t, b.o, b.py, b.en, b.a, b.shelf, (b.tg || []).join(" "), b.sy].join(" ")); });
@@ -97,7 +109,7 @@
       for (var i = 0; i < b.tg.length; i++) h += '<span class="gy-tag">#' + esc(b.tg[i]) + "</span>";
       h += "</div>";
     }
-    h += '<h3 class="md-sh">Sinopsis</h3><p class="md-syn">' + (b.sy ? esc(b.sy) : "Sinopsis belum tersedia.") + "</p>";
+    h += '<h3 class="md-sh">Sinopsis</h3><div class="md-syn">' + (b.sy ? synHTML(b.sy) : "<p>Sinopsis belum tersedia.</p>") + "</div>";
     h += '<div class="md-actions mh-md-actions">';
     (b.links || []).forEach(function (l) {
       h += '<a class="gy-btn' + (l.k === "mgo" ? "" : " alt") + '" href="' + esc(l.u) + '" target="_blank" rel="noopener noreferrer">' + esc(l.l) + " ↗</a>";

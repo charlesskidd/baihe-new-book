@@ -154,7 +154,7 @@ html[data-theme="dark"] .md-sheet,html[data-theme="dark"] .kc-box{border:1px sol
 .md-x{border:0;box-shadow:none;background:var(--p-tint);color:var(--p-text)}
 .md-t{font-weight:700}
 .md-sh{color:var(--p-text);text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;border-top:1px solid var(--ig-line);padding-top:12px}
-.md-syn{font-size:14.5px;color:var(--p-text)}
+.md-syn{font-size:15px;color:var(--p-text)}
 .md-actions{border-top:1px solid var(--ig-line)}
 .toast{background:var(--p-text);color:var(--p-bg);border-radius:10px}
 .gy-empty{border-color:var(--p-border);border-radius:12px}

@@ -52,7 +52,7 @@
 .md-g{background:var(--p-tint);color:var(--p-muted)}
 .md-meta{font-size:12.5px;color:var(--muted);margin:6px 0 8px;line-height:1.5}
 .md-sh{margin:14px 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--kick)}
-.md-syn{margin:0;white-space:pre-line;font-size:15px;line-height:1.7;color:var(--p-text);overflow-wrap:anywhere}
+.md-syn{margin:0;font-size:15px;line-height:1.75;color:var(--p-text);overflow-wrap:anywhere}
 .md-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:sticky;bottom:-26px;background:var(--p-surface);padding:10px 0 4px}
 .md-actions .gy-btn{flex:1 1 140px;min-height:44px;font-size:14px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--p-primary);color:var(--p-on-primary);font-size:14px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(var(--p-shadow-rgb),0.25)}
@@ -206,3 +206,5 @@
 
 .gy-chip:not(.on),.gy-tag:not(.on){background:var(--p-tint);border-color:var(--p-border);color:var(--p-primary)}
 .gy-hero{background:var(--p-tint-2)}
+
+.md-syn p{margin:0 0 12px}.md-syn p:last-child{margin-bottom:0}

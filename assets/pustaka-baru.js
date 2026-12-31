@@ -6,6 +6,18 @@
     ["var(--cover-1)", "var(--cover-1-end)"], ["var(--cover-2)", "var(--cover-2-end)"], ["var(--cover-3)", "var(--cover-3-end)"], ["var(--cover-4)", "var(--cover-4-end)"], ["var(--cover-5)", "var(--cover-5-end)"],
     ["var(--cover-6)", "var(--cover-6-end)"], ["var(--cover-7)", "var(--cover-7-end)"], ["var(--cover-8)", "var(--cover-8-end)"], ["var(--cover-9)", "var(--cover-9-end)"], ["var(--cover-10)", "var(--cover-10-end)"]
   ];
+  function synHTML(t) {
+    t = String(t || "").replace(/\r/g, "").trim();
+    var parts = t.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (parts.length <= 1 && t.length > 320) {
+      var sents = t.match(/[^.!?…]+[.!?…]+["”’)]*\s*|[^.!?…]+$/g) || [t], cur = "";
+      parts = [];
+      sents.forEach(function (s) { cur += s; if (cur.length >= 260) { parts.push(cur.trim()); cur = ""; } });
+      cur = cur.trim();
+      if (cur) { if (parts.length && cur.length < 80) parts[parts.length - 1] += " " + cur; else parts.push(cur); }
+    }
+    return parts.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+  }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmt(n) { return Number(n || 0).toLocaleString("id-ID"); }
   function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -250,7 +262,7 @@
     }
     if (b.one) h += '<p class="pv-sub">Satu kalimat: ' + esc(b.one) + "</p>";
     if (b.note) h += '<p class="pv-sub">Catatan rekomendasi: ' + esc(b.note) + "</p>";
-    h += '<h3 class="md-sh">Sinopsis</h3><p class="md-syn">' + (b.sy ? esc(b.sy) : "Sinopsis belum tersedia.") + "</p>";
+    h += '<h3 class="md-sh">Sinopsis</h3><div class="md-syn">' + (b.sy ? synHTML(b.sy) : "<p>Sinopsis belum tersedia.</p>") + "</div>";
     h += '<div class="md-actions">';
     if (b.u) {
       var label = b.jj ? "Baca di JJWXC ↗" : "Buka Tautan ↗";
