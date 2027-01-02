@@ -196,3 +196,145 @@ html[data-theme="dark"] .md-sheet,html[data-theme="dark"] .kc-box{border:1px sol
 .gy-hero .gy-stat span{min-width:0}
 .gy-btn:hover,.mh-btn:hover,.kc-btn:hover:not(:disabled){color:#000}
 .gy-btn.alt:hover,.mh-btn.mh-mdx:hover,.mh-btn.mh-alt:hover,.gy-btn.ok:hover{color:var(--p-text)}
+
+
+/* ===== Gaya Twitter + sentuhan Baihe JJWXC · Instagram (tw1) ===== */
+:root, html[data-theme="light"] {
+  --tw-brand: #E1306C;
+  --tw-brand-2: #C13584;
+  --tw-grad: linear-gradient(45deg, #833AB4 0%, #C13584 35%, #E1306C 60%, #F77737 100%);
+  --tw-bg: #FAFAFA;
+  --tw-card: #FFFFFF;
+  --tw-line: #E6E6E6;
+  --tw-ink: #262626;
+  --tw-muted: #6B6B6B;
+  --tw-tint: #FDF0F5;
+  --tw-chip: #F2F2F2;
+  --tw-shadow: 0 1px 2px rgba(38,38,38,.04), 0 8px 24px rgba(193,53,132,.06);
+}
+html[data-theme="dark"] {
+  --tw-brand: #F0508C;
+  --tw-brand-2: #E1306C;
+  --tw-bg: #000000;
+  --tw-card: #121212;
+  --tw-line: #2E2E2E;
+  --tw-ink: #F5F5F5;
+  --tw-muted: #A8A8A8;
+  --tw-tint: #2A1420;
+  --tw-chip: #1F1F1F;
+  --tw-shadow: 0 1px 2px rgba(0,0,0,.4);
+}
+html, body.gy-root { background: var(--tw-bg) !important; color: var(--tw-ink); }
+body.gy-root .gy-wrap { max-width: 760px; }
+
+/* Header ala Baihe JJWXC */
+.ig-top { background: rgba(255,255,255,.96) !important; border-bottom: 1px solid var(--tw-line) !important; backdrop-filter: blur(10px); box-shadow: none !important; }
+.ig-top::before { content: ""; display: block; height: 3px; background: var(--tw-grad); }
+html[data-theme="dark"] .ig-top { background: rgba(0,0,0,.94) !important; }
+.ig-top-in { display: flex !important; align-items: center; gap: 10px !important; max-width: 760px; margin: 0 auto; padding: 10px 14px 8px !important; }
+.ig-brand { display: inline-flex !important; align-items: center; gap: 8px !important; font-size: 18px !important; font-weight: 800 !important; letter-spacing: -.03em; color: var(--tw-ink) !important; white-space: nowrap; text-decoration: none; }
+.ig-brand em { font-style: normal; background: var(--tw-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ig-brand-ring { display: inline-grid !important; place-items: center; width: 34px !important; height: 34px !important; padding: 2px; border-radius: 10px 10px 10px 3px !important; background: var(--tw-grad) !important; box-shadow: 0 4px 12px rgba(225,48,108,.25); flex: none; }
+.ig-brand-ring img { width: 100% !important; height: 100% !important; border-radius: 8px 8px 8px 2px; background: #fff; padding: 2px; box-sizing: border-box; }
+.ig-search { display: flex; flex: 1; min-width: 0; align-items: center; border: 1px solid var(--tw-line); background: var(--tw-card); border-radius: 10px; padding: 2px; transition: border-color .15s, box-shadow .15s; }
+.ig-search:focus-within { border-color: #E1306C; box-shadow: 0 0 0 3px rgba(225,48,108,.14); }
+.ig-search input { border: 0; outline: 0; background: transparent; min-width: 0; width: 100%; padding: 7px 8px 7px 10px; font: inherit; font-size: 13px; color: var(--tw-ink); border-radius: 8px; }
+.ig-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.ig-search > button { border: 0; background: var(--tw-grad); color: #fff; border-radius: 7px; padding: 0 11px; height: 30px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.ig-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ig-actions { display: flex; gap: 6px; flex: none; }
+.ig-toggle { height: 36px !important; min-width: 36px; border-radius: 999px !important; border: 1px solid var(--tw-line) !important; background: var(--tw-card) !important; color: var(--tw-ink) !important; }
+.ig-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; max-width: 760px; margin: 0 auto; padding: 2px 12px 8px; }
+.ig-nav a { text-align: center; padding: 7px 6px; font-size: 12.5px; font-weight: 700; color: var(--tw-ink); border-radius: 999px; text-decoration: none; white-space: nowrap; transition: background .15s, color .15s; }
+.ig-nav a:hover { background: var(--tw-tint); color: var(--tw-brand); }
+.ig-nav a[aria-current="page"] { background: var(--tw-grad); color: #fff; box-shadow: 0 4px 12px rgba(225,48,108,.22); }
+@media (max-width: 370px) { .ig-top-in { flex-wrap: wrap; } .ig-search { flex-basis: 100%; order: 3; } .ig-actions { margin-left: auto; } }
+@media (min-width: 650px) { .ig-nav { display: flex; gap: 8px; } .ig-nav a { padding: 7px 16px; font-size: 13px; } .ig-search { max-width: 420px; margin-left: auto; } }
+
+/* Hero ala kartu JJWXC dengan sapuan gradien Instagram */
+.gy-hero, .gy-root .gy-hero { position: relative; overflow: hidden; background: var(--tw-card) !important; border: 1px solid var(--tw-line) !important; border-radius: 22px !important; box-shadow: var(--tw-shadow) !important; padding: 22px 18px 18px !important; }
+.gy-hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--tw-grad); }
+.gy-hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(247,119,55,.16), rgba(225,48,108,.10) 45%, transparent 70%); pointer-events: none; }
+.ig-profile { padding: 3px; border-radius: 50%; background: var(--tw-grad) !important; }
+.ig-profile img { border-radius: 50%; background: #fff; }
+.gy-hero .gy-kicker, .pv-sec .gy-kicker { color: var(--tw-brand) !important; font-size: 10.5px !important; letter-spacing: .14em !important; font-weight: 800 !important; text-transform: uppercase; }
+.gy-hero .gy-title { color: var(--tw-ink) !important; letter-spacing: -.03em; font-weight: 800 !important; }
+.gy-hero .gy-sub { font-size: 15px !important; line-height: 1.75 !important; color: var(--tw-muted) !important; }
+.gy-hero .gy-stats { gap: 8px !important; background: transparent !important; border: 0 !important; }
+.gy-hero .gy-stat { background: var(--tw-tint) !important; border: 1px solid transparent !important; border-radius: 14px !important; padding: 10px 6px !important; }
+.gy-hero .gy-stat b { color: var(--tw-brand) !important; font-weight: 800 !important; }
+.gy-hero .gy-stat + .gy-stat { border-left: 0 !important; }
+.gy-back { color: var(--tw-brand) !important; font-weight: 700; }
+
+/* Kartu, bagian, daftar */
+.gy-sec, .gy-card, .pv-sec, .mh-card { background: var(--tw-card) !important; border: 1px solid var(--tw-line) !important; border-radius: 18px !important; box-shadow: var(--tw-shadow) !important; }
+.gy-head:hover { background: var(--tw-tint) !important; }
+.gy-badge { background: var(--tw-tint) !important; color: var(--tw-brand) !important; border-radius: 999px !important; font-weight: 800; }
+details.sec-card > .gy-head::before { background: var(--tw-grad) !important; }
+.gy-link:hover { background: var(--tw-tint) !important; }
+.gy-go { color: var(--tw-brand) !important; }
+
+/* Chip pil */
+.gy-chip, .gy-tag { border-radius: 999px !important; border: 1px solid var(--tw-line) !important; background: var(--tw-card) !important; color: var(--tw-ink) !important; font-weight: 600 !important; transition: background .14s, border-color .14s, color .14s; }
+.gy-chip:not(.on):hover, .gy-tag:not(.on):hover { border-color: #E1306C !important; color: var(--tw-brand) !important; }
+.gy-chip.on, .gy-chip.gy-toggle.on, .gy-tag.on { background: var(--tw-grad) !important; border-color: transparent !important; color: #fff !important; box-shadow: 0 3px 10px rgba(225,48,108,.22); }
+
+/* Kolom cari & tombol */
+.gy-searchbox { border-radius: 999px !important; border: 1px solid var(--tw-line) !important; background: var(--tw-card) !important; }
+.gy-searchbox:focus-within { border-color: #E1306C !important; box-shadow: 0 0 0 3px rgba(225,48,108,.14) !important; }
+.gy-btn, .mh-btn, .kc-btn { border-radius: 999px !important; font-weight: 700 !important; transition: transform .12s, box-shadow .15s, background .15s; }
+.gy-btn:hover, .mh-btn:hover, .kc-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.bk, .mh-card { transition: transform .15s, box-shadow .15s; }
+.bk:hover, .bk:focus-visible { transform: translateY(-2px); }
+
+/* Lembar detail & sinopsis */
+.md-sheet { border-radius: 22px 22px 0 0 !important; }
+.md-syn, .md-syn p { font-size: 15px !important; line-height: 1.8 !important; }
+.md-syn p + p { margin-top: 12px !important; }
+.ig-top-in { height: auto !important; justify-content: flex-start !important; }
+.ig-brand { font-style: normal !important; }
+@media (max-width: 520px) { .ig-toggle .ig-label { display: none !important; } .ig-toggle { width: 36px !important; padding: 0 !important; } }
+
+
+/* ===== Gaya keseluruhan Baihe JJWXC · warna Instagram (jj1) ===== */
+html, body.gy-root { background: #FFFFFF !important; }
+.gy-hero, .gy-root .gy-hero { background: linear-gradient(135deg, #FDF2F8, #FFF7F0 55%, #FFFFFF) !important; border: 1px solid #F6D3E0 !important; border-radius: 22px !important; box-shadow: 0 8px 22px rgba(38,38,38,.06) !important; padding: 24px 20px 18px !important; }
+.gy-hero::before { display: none !important; }
+.gy-hero::after { background: radial-gradient(circle, rgba(225,48,108,.10), rgba(131,58,180,.06) 45%, transparent 70%) !important; }
+.gy-hero .gy-kicker, .pv-sec .gy-kicker { font-size: 10px !important; letter-spacing: .14em !important; }
+.gy-hero .gy-title { font-size: clamp(30px, 8.5vw, 40px) !important; line-height: 1.12 !important; letter-spacing: -.04em !important; font-weight: 700 !important; }
+.gy-hero .gy-sub { color: #6B6B6B !important; font-size: 15px !important; line-height: 1.75 !important; }
+.gy-hero .gy-stats { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 0 !important; margin-top: 22px !important; padding-top: 16px !important; border-top: 1px solid #E6E6E6 !important; background: transparent !important; }
+.gy-hero .gy-stat { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 0 6px 0 12px !important; text-align: left !important; }
+.gy-hero .gy-stat + .gy-stat { border-left: 1px solid #E6E6E6 !important; }
+.gy-hero .gy-stat b { display: block; font-size: 26px !important; line-height: 1.15 !important; color: #262626 !important; font-weight: 700 !important; }
+.gy-hero .gy-stat span { font-size: 11px !important; color: #6B6B6B !important; }
+html[data-theme="dark"] .gy-hero, html[data-theme="dark"] .gy-root .gy-hero { background: linear-gradient(135deg, #2A1420, #1A1016 55%, #121212) !important; border-color: #4A2236 !important; }
+html[data-theme="dark"] .gy-hero .gy-stats, html[data-theme="dark"] .gy-hero .gy-stat + .gy-stat { border-color: #3A3A3A !important; }
+html[data-theme="dark"] .gy-hero .gy-stat b { color: #F5F5F5 !important; }
+
+/* Bagian: kartu putih dengan garis aksen kiri ala Rak Genre */
+details.sec-card, .gy-sec, .pv-sec { background: #FFFFFF !important; border: 1px solid #E6E6E6 !important; border-left: 4px solid #E1306C !important; border-radius: 14px !important; box-shadow: none !important; transition: transform .15s, box-shadow .15s; }
+details.sec-card:hover, .gy-sec:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(38,38,38,.07) !important; }
+details.sec-card > .gy-head::before { display: none !important; }
+.gy-hname { font-weight: 800 !important; letter-spacing: -.015em; }
+.gy-hdesc, .gy-ld { font-size: 14px !important; line-height: 1.7 !important; }
+.gy-badge { background: #FDF2F8 !important; color: #C13584 !important; border: 1px solid #F6D3E0 !important; }
+html[data-theme="dark"] details.sec-card, html[data-theme="dark"] .gy-sec, html[data-theme="dark"] .pv-sec { background: #121212 !important; border-color: #2E2E2E !important; border-left-color: #F0508C !important; }
+html[data-theme="dark"] .gy-badge { background: #2A1420 !important; color: #F0508C !important; border-color: #4A2236 !important; }
+
+/* Filter & chip ala JJWXC */
+.gy-search, .gy-filters { background: #FFFFFF; border-color: #E6E6E6 !important; border-radius: 17px !important; }
+.gy-searchbox { border-radius: 10px !important; }
+.gy-flabel { font-size: 10px !important; font-weight: 800 !important; letter-spacing: .05em !important; text-transform: uppercase; color: #6B6B6B !important; }
+.gy-chip, .gy-tag { background: #FFFFFF !important; border: 1px solid #E6E6E6 !important; border-radius: 100px !important; font-weight: 700 !important; }
+.gy-chip:not(.on):hover, .gy-tag:not(.on):hover { background: #FDF2F8 !important; color: #C13584 !important; }
+.gy-chip.on, .gy-chip.gy-toggle.on, .gy-tag.on { background: #E1306C !important; border-color: #E1306C !important; color: #FFFFFF !important; box-shadow: none !important; }
+html[data-theme="dark"] .gy-chip, html[data-theme="dark"] .gy-tag { background: #121212 !important; border-color: #2E2E2E !important; }
+html[data-theme="dark"] .gy-chip.on, html[data-theme="dark"] .gy-tag.on { background: #E1306C !important; }
+
+/* Tombol: sudut 10–12px seperti JJWXC */
+.gy-btn, .mh-btn, .kc-btn, .gy-pager button, .gy-tool, .pm-back { border-radius: 10px !important; }
+.md-actions .gy-btn, .md-actions .mh-btn, .bk-actions .gy-btn { border-radius: 12px !important; min-height: 44px; }
+html[data-theme="dark"] .gy-hero .gy-sub, html[data-theme="dark"] .gy-hero .gy-stat span { color: #C8C8C8 !important; }
+html[data-theme="dark"] .gy-hero .gy-title { color: #F5F5F5 !important; }
