@@ -114,7 +114,7 @@
     var first = (b.links || []).find(function (l) { return l.u; });
     if (first) {
       var readURL = esc(window.baiheReaderLink(first.u));
-      h += '<a class="gy-btn" href="' + readURL + '" target="_blank" rel="noopener noreferrer">Baca</a>' +
+      h += '<a class="gy-btn" href="' + readURL + '" target="_blank" rel="noopener noreferrer">' + (/jjwxc\.net/i.test(String(readURL)) ? "Baca di JJWXC" : (/52shuku\.net/i.test(String(readURL)) ? "Baca di 52shuku" : "Baca")) + '</a>' +
         '<button type="button" class="gy-btn alt" data-mh-copy="' + readURL + '">Salin Tautan</button>';
     }
     h += "</div>";

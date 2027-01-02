@@ -2,7 +2,7 @@
   "use strict";
   window.baiheReaderLink = function (url) {
     var m = /^https?:\/\/(?:[a-z0-9-]+\.)*jjwxc\.net\/(?:book2\/|onebook\.php\?novelid=)(\d+)/i.exec(String(url || ""));
-    return m ? "https://m.jjwxc.net/book2/" + m[1] + "/1" : url;
+    return m ? "https://m.jjwxc.net/book2/" + m[1] : url;
   };
   var st = document.createElement("style");
   st.textContent = ".mh-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.mh-links .mh-btn{width:100%;min-width:0;box-sizing:border-box;font-family:inherit;cursor:pointer;padding:5px 3px;white-space:normal}";

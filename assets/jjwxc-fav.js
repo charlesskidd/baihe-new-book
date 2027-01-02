@@ -142,7 +142,7 @@
     h += '<h3 class="md-sh">Sinopsis</h3><div class="md-syn">' + (b.sy ? synHTML(b.sy) : "<p>Sinopsis belum tersedia.</p>") + "</div>";
     h += '<div class="md-actions">';
     if (b.u) {
-      h += '<a class="gy-btn" href="' + esc(window.baiheReaderLink(b.u)) + '" target="_blank" rel="noopener noreferrer">Baca</a>' +
+      h += '<a class="gy-btn" href="' + esc(window.baiheReaderLink(b.u)) + '" target="_blank" rel="noopener noreferrer">' + (/jjwxc\.net/i.test(String(window.baiheReaderLink(b.u))) ? "Baca di JJWXC" : (/52shuku\.net/i.test(String(window.baiheReaderLink(b.u))) ? "Baca di 52shuku" : "Baca")) + '</a>' +
         '<button type="button" class="gy-btn alt" data-copy="' + esc(window.baiheReaderLink(b.u)) + '">Salin Tautan</button>';
     }
         
