@@ -405,3 +405,13 @@ html body .gy-search {
 
 html[data-theme] body:not(.gy-shelf) footer.dp-xfoot[data-dp-xfoot] { max-width:732px!important; }
 html[data-theme] body footer.dp-xfoot[data-dp-xfoot] { max-width:1052px!important; }
+
+/* Pencarian header di HP */
+.ig-search input { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.ig-search input::placeholder { text-overflow: ellipsis; }
+@media (min-width: 371px) and (max-width: 430px) {
+ .ig-top-in { gap: 6px !important; padding-left: 10px !important; padding-right: 10px !important; }
+ .ig-brand { font-size: 16px !important; gap: 6px !important; }
+ .ig-search input { padding-left: 6px; padding-right: 3px; }
+ .ig-search > button { padding: 0 7px; flex: none; }
+}
