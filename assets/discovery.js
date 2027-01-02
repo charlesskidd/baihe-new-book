@@ -1,47 +1,12 @@
 (function () {
   "use strict";
-  var base = "https://charlesskidd.github.io/baihe-gacha/";
-  var missing = new Set(["jj-10677484", "jj-10703149", "jj-10715474", "jj-10726595", "jj-10775754", "jj-11043122", "jj-11096514", "jj-11189399", "jj-11189525", "jj-3210921", "jj-5357838", "jj-5979807", "jj-6139453", "jj-6225948", "jj-684643", "jj-7687397", "jj-7891621", "jj-8017210", "jj-8796424", "jj-9040201", "jj-9169732", "jj-9199129", "jj-9206159", "jj-9781688"]);
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-    });
-  }
   window.baiheReaderLink = function (url) {
     var m = /^https?:\/\/(?:[a-z0-9-]+\.)*jjwxc\.net\/(?:book2\/|onebook\.php\?novelid=)(\d+)/i.exec(String(url || ""));
     return m ? "https://m.jjwxc.net/book2/" + m[1] + "/1" : url;
   };
-  window.baiheDiscoveryActions = function (b) {
-    var id = String(b.id == null ? "" : b.id);
-    var url = String(b.u || "");
-    var jj = /jjwxc\.net\/(?:book2\/|onebook\.php\?novelid=)(\d+)/i.exec(url);
-    var twin = "";
-    var custom = String(b.sy || b.one || b.t || "").trim().slice(0, 1000);
-    if (id && missing.has(id)) {
-      if (custom) twin = "kembaran.html?custom=" + encodeURIComponent(custom);
-    } else if (jj) {
-      twin = "kembaran.html?id=jj:" + jj[1];
-    } else if (/^jj-\d+$/.test(id)) {
-      twin = "kembaran.html?id=jj:" + id.slice(3);
-    } else if (id && id.indexOf("jj-") !== 0) {
-      twin = "kembaran.html?id=52:" + encodeURIComponent(id);
-    } else if (custom) {
-      twin = "kembaran.html?custom=" + encodeURIComponent(custom);
-    }
-    var q = String(b.a == null ? "" : b.a).replace(/\s+/g, " ").trim();
-    if (/^(tidak tercatat|penulis tidak tercatat|penulis tidak diketahui|anonim|anonymous|unknown|-|—)$/i.test(q)) q = "";
-    var m = q.match(/[（(]([^()（）]*[\u3400-\u9fff][^()（）]*)[)）]/);
-    if (m) q = m[1].replace(/\s+/g, "");
-    else {
-      var dup = q.match(/^(.*?)\s*[（(]([^()（）]+)[)）]\s*$/);
-      if (dup && dup[1].toLowerCase() === dup[2].toLowerCase()) q = dup[1].trim();
-    }
-    function link(cls, href, label) {
-      return '<a class="gy-btn alt ' + cls + '" href="' + esc(base + href) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
-    }
-    return (twin ? link("md-kembaran", twin, "Cari Kembaran ↗") : "") +
-      (q ? link("md-atlas-btn", "penulis.html?q=" + encodeURIComponent(q) + "&exact=1", "Atlas Penulis ↗") : "");
-  };
+  var st = document.createElement("style");
+  st.textContent = ".mh-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.mh-links .mh-btn{width:100%;min-width:0;box-sizing:border-box;font-family:inherit;cursor:pointer;padding:5px 3px;white-space:normal}";
+  document.head.appendChild(st);
 })();
 
 (function () {

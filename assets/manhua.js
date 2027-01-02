@@ -111,11 +111,12 @@
     }
     h += '<h3 class="md-sh">Sinopsis</h3><div class="md-syn">' + (b.sy ? synHTML(b.sy) : "<p>Sinopsis belum tersedia.</p>") + "</div>";
     h += '<div class="md-actions mh-md-actions">';
-    (b.links || []).forEach(function (l) {
-      h += '<a class="gy-btn' + (l.k === "mgo" ? "" : " alt") + '" href="' + esc(l.u) + '" target="_blank" rel="noopener noreferrer">' + esc(l.l) + " ↗</a>";
-    });
-        if (b.links && b.links.length && b.links[0].u) h += '<button type="button" class="gy-btn alt" data-mh-copy="' + esc(b.links[0].u) + '">Salin Tautan</button>';
-        h += window.baiheDiscoveryActions(b);
+    var first = (b.links || []).find(function (l) { return l.u; });
+    if (first) {
+      var readURL = esc(window.baiheReaderLink(first.u));
+      h += '<a class="gy-btn" href="' + readURL + '" target="_blank" rel="noopener noreferrer">Baca</a>' +
+        '<button type="button" class="gy-btn alt" data-mh-copy="' + readURL + '">Salin Tautan</button>';
+    }
     h += "</div>";
     document.getElementById("mdB").innerHTML = h;
     modal.hidden = false;
