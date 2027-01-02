@@ -90,3 +90,35 @@
     }, 100);
   }
 })();
+
+/* Sesuaikan posisi pencarian dengan tinggi header */
+(function () {
+  function init() {
+    var header = document.querySelector(".ig-top");
+    if (!header) {
+      var tries = 0;
+      var timer = setInterval(function () {
+        header = document.querySelector(".ig-top");
+        if (header || ++tries > 40) { clearInterval(timer); if (header) start(); }
+      }, 100);
+      return;
+    }
+    start();
+    function start() {
+      function update() {
+        var h = header.getBoundingClientRect().height;
+        if (h > 0) {
+          var value = Math.floor(h) + "px";
+          if (document.documentElement.style.getPropertyValue("--fix-header-height") !== value)
+            document.documentElement.style.setProperty("--fix-header-height", value);
+        }
+      }
+      update();
+      if (window.ResizeObserver) new ResizeObserver(update).observe(header);
+      window.addEventListener("resize", update);
+      window.addEventListener("load", update);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
