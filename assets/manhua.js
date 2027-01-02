@@ -86,7 +86,7 @@
     applyAll();
   });
 
-  /* ---------- modal detail (gaya popup asli Baihe Book) ---------- */
+  /* ---------- modal detail (gaya popup asli Baihe 52shuku) ---------- */
   var modal = document.createElement("div");
   modal.className = "md md-book"; modal.hidden = true;
   modal.innerHTML = '<div class="md-back" data-close="1"></div><div class="md-sheet" role="dialog" aria-modal="true" aria-labelledby="mdT">' +

@@ -1,4 +1,4 @@
-/* Penulis Best Seller JJWXC — sampul gaya Baihe Book, sub-rak per penulis, paginasi bawah per sub-rak, popup sinopsis. */
+/* Penulis Best Seller JJWXC — sampul gaya Baihe 52shuku, sub-rak per penulis, paginasi bawah per sub-rak, popup sinopsis. */
 (function () {
   "use strict";
   var DATA = window.JJFAV || [];
@@ -96,7 +96,7 @@
     if (sec) { e.preventDefault(); if (history.replaceState) history.replaceState(null, "", "#" + j); sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
   });
 
-  /* ---------- modal detail (gaya popup asli Baihe Book) ---------- */
+  /* ---------- modal detail (gaya popup asli Baihe 52shuku) ---------- */
   var modal = document.createElement("div");
   modal.className = "md md-book"; modal.hidden = true;
   modal.innerHTML = '<div class="md-back" data-close="1"></div><div class="md-sheet" role="dialog" aria-modal="true" aria-labelledby="mdT">' +
